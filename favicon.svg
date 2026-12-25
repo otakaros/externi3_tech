@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Geodrona">
+  <title>Geodrona</title>
+  <!-- Tmavý zaoblený podklad -->
+  <rect width="64" height="64" rx="15" fill="#070b14"/>
+  <!-- Ramena dronu -->
+  <g stroke="#22d3ee" stroke-width="3.6" stroke-linecap="round" fill="none">
+    <path d="M32 37L16 23M32 37l16-14M32 37L16 51M32 37l16 14"/>
+  </g>
+  <!-- Rotory (uzly sítě) -->
+  <g fill="#070b14" stroke="#22d3ee" stroke-width="3.2">
+    <circle cx="14" cy="21" r="6.5"/><circle cx="50" cy="21" r="6.5"/>
+    <circle cx="14" cy="53" r="6.5"/><circle cx="50" cy="53" r="6.5"/>
+  </g>
+  <!-- Centrální tělo -->
+  <circle cx="32" cy="37" r="7" fill="#22d3ee"/>
+  <!-- Signál nahoru -->
+  <circle cx="32" cy="17" r="2.6" fill="#a3e635"/>
+  <path d="M25.5 11.5Q32 5.5 38.5 11.5" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+</svg>

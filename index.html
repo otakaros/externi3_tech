@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="/assets/js/theme-init.js"></script>
+
+  <!-- ===== Základní SEO ===== -->
+  <title>Geodrona | Praktické technologie a workshopy pro školy</title>
+  <meta name="description" content="Praktické technologie pro ZŠ a SŠ: API, senzory, GPS, šifrování a automatizace. Interaktivní laboratoře, workshopy ve školách a online mentoring.">
+  <link rel="canonical" href="https://geodrona.cz/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#070b14">
+  <meta name="color-scheme" content="dark light">
+  <meta name="author" content="Geodrona">
+
+  <!-- ===== Open Graph (Discord, Messenger, WhatsApp, Slack, Teams) ===== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta property="og:title" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta property="og:description" content="Jak spolu mluví zařízení? Interaktivní laboratoře, workshopy pro školy a online mentoring pro žáky ZŠ a SŠ.">
+  <meta property="og:url" content="https://geodrona.cz/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:image" content="https://geodrona.cz/og-image.png">
+  <meta property="og:image:secure_url" content="https://geodrona.cz/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Geodrona – síť uzlů se senzorem, serverem, učebnou a satelitem a nápis Praktické technologie pro školy">
+
+  <!-- ===== Twitter / X karty ===== -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta name="twitter:description" content="Jak spolu mluví zařízení? Interaktivní laboratoře, workshopy pro školy a online mentoring pro žáky ZŠ a SŠ.">
+  <meta name="twitter:image" content="https://geodrona.cz/og-image.png">
+  <meta name="twitter:image:alt" content="Geodrona – síť uzlů se senzorem, serverem, učebnou a satelitem">
+
+  <!-- ===== Ikony a manifest ===== -->
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/assets/css/landing.css">
+
+  <!-- hCaptcha: skript https://js.hcaptcha.com/1/api.js se načítá líně z /assets/js/booking.js
+       (až když se návštěvník přiblíží k formuláři) – rychlejší stránka a žádný zbytečný přenos dat třetí straně. -->
+
+  <!-- ===== Strukturovaná data (JSON-LD) ===== -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://geodrona.cz/#organization",
+        "name": "Geodrona",
+        "url": "https://geodrona.cz/",
+        "logo": "https://geodrona.cz/icon-512.png",
+        "image": "https://geodrona.cz/og-image.png",
+        "description": "Geodrona učí žáky základních a středních škol praktické technologie: komunikaci zařízení a API, senzory a prostorová data, kódování a šifrování i automatizaci. Nabízí workshopy ve školách a individuální online mentoring.",
+        "areaServed": { "@type": "Country", "name": "Česko" },
+        "knowsAbout": ["API a komunikace zařízení", "GNSS a senzory", "LiDAR", "Kódování dat a šifrování", "Automatizace a IoT", "Digitální a prostorová gramotnost"],
+        "audience": { "@type": "EducationalAudience", "educationalRole": "student" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://geodrona.cz/#website",
+        "url": "https://geodrona.cz/",
+        "name": "Geodrona",
+        "inLanguage": "cs-CZ",
+        "publisher": { "@id": "https://geodrona.cz/#organization" }
+      },
+      {
+        "@type": "Course",
+        "@id": "https://geodrona.cz/#kurz-workshop",
+        "name": "Skupinový workshop praktických technologií pro školy",
+        "description": "Praktický workshop ve škole pro třídy 1. i 2. stupně ZŠ a střední školy. Žáci v interaktivních laboratořích zkoumají, jak spolu komunikují zařízení, jak fungují senzory a GPS, jak se data kódují a šifrují a jak se skládá automatizace.",
+        "inLanguage": "cs",
+        "educationalLevel": "Základní a střední škola",
+        "provider": { "@id": "https://geodrona.cz/#organization" },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "Onsite",
+          "inLanguage": "cs"
+        }
+      },
+      {
+        "@type": "Course",
+        "@id": "https://geodrona.cz/#kurz-mentoring",
+        "name": "Individuální online mentoring: praktické technologie",
+        "description": "Individuální lekce přes videohovor pro žáky ZŠ a SŠ. Tempo a témata se přizpůsobují zájmu žáka – od API a senzorů po šifrování a automatizaci.",
+        "inLanguage": "cs",
+        "educationalLevel": "Základní a střední škola",
+        "provider": { "@id": "https://geodrona.cz/#organization" },
+        "hasCourseInstance": {
+          "@type": "CourseInstance",
+          "courseMode": "Online",
+          "inLanguage": "cs"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Geodrona – úvodní stránka">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="15" fill="#070b14"/>
+          <g stroke="#22d3ee" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M32 37L16 23M32 37l16-14M32 37L16 51M32 37l16 14"/></g>
+          <g fill="#070b14" stroke="#22d3ee" stroke-width="3.2"><circle cx="14" cy="21" r="6.5"/><circle cx="50" cy="21" r="6.5"/><circle cx="14" cy="53" r="6.5"/><circle cx="50" cy="53" r="6.5"/></g>
+          <circle cx="32" cy="37" r="7" fill="#22d3ee"/><circle cx="32" cy="17" r="2.6" fill="#a3e635"/>
+          <path d="M25.5 11.5Q32 5.5 38.5 11.5" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span>Geodrona</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="/#jak-ucime">Jak učíme</a>
+        <a href="/lab/">Laboratoře</a>
+        <a href="/#formaty">Formáty</a>
+        <a class="nav-cta" href="/#rezervace">Domluvit termín</a>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim">
+        <svg class="i i-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg>
+        <svg class="i i-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu">
+        <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="obsah">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" aria-labelledby="h-hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Praktické technologie pro ZŠ a SŠ</span>
+          <h1 id="h-hero">Jak spolu mluví zařízení? <span class="grad">Pojďme to zkusit naživo.</span></h1>
+          <p class="lead">Geodrona učí žáky základních a středních škol skutečné technologie – API, senzory, souřadnice, šifrování i automatizaci. Žádné zjednodušené hračky: všechno si žáci vyzkouší v interaktivních laboratořích přímo v prohlížeči.</p>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/lab/" data-magnetic>Vyzkoušet laboratoře <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#arrow-right"/></svg></a>
+            <a class="btn" href="#rezervace" data-magnetic>Domluvit workshop</a>
+          </div>
+          <div class="hero-meta">
+            <span class="chip lime"><span class="dot"></span> Bez instalace</span>
+            <span class="chip cyan">Funguje na školních počítačích i tabulích</span>
+            <span class="chip amber">Česky</span>
+          </div>
+        </div>
+        <div class="hero-stage" data-reveal>
+          <canvas id="hero-canvas" aria-hidden="true"></canvas>
+          <div class="hero-hint"><span class="dot lime"></span> pohni myší · klikni</div>
+          <p class="sr-only">Dekorativní animace: datové pakety putují mezi senzorem, dronem, serverem, učebnou a satelitem. Pohybem kurzoru nebo klepnutím můžete vyslat další paket.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOK DAT ================= -->
+    <section class="section section-alt" aria-labelledby="h-flow">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Od měření k učebně</span>
+          <h2 id="h-flow">Každé „chytré“ zařízení dělá totéž: měří, posílá, zpracuje a ukáže.</h2>
+          <p class="lead">Jakmile žák pochopí tuhle cestu dat, rozumí dronu, meteostanici i chytré žárovce. A hlavně ji dokáže sám upravit.</p>
+        </div>
+        <div class="flow" data-reveal>
+          <svg viewBox="0 0 980 170" role="img" aria-label="Schéma: senzor posílá data přes bránu na server a ten je zobrazí v učebně.">
+            <path id="fl1" class="flow-line" d="M170 70 H 300"/>
+            <path id="fl2" class="flow-line l2" d="M410 70 H 560"/>
+            <path id="fl3" class="flow-line l3" d="M670 70 H 810"/>
+            <g class="flow-node"><rect x="20" y="30" width="150" height="80" rx="16"/><text x="95" y="66">Senzor</text><text class="sub" x="95" y="88">teplota · GNSS</text></g>
+            <g class="flow-node"><rect x="300" y="30" width="110" height="80" rx="16"/><text x="355" y="66">Brána</text><text class="sub" x="355" y="88">Wi-Fi · LoRa</text></g>
+            <g class="flow-node"><rect x="560" y="30" width="110" height="80" rx="16"/><text x="615" y="66">Server</text><text class="sub" x="615" y="88">API · databáze</text></g>
+            <g class="flow-node"><rect x="810" y="30" width="150" height="80" rx="16"/><text x="885" y="66">Učebna</text><text class="sub" x="885" y="88">mapa · graf</text></g>
+            <text class="flow-proto" x="235" y="52">rádio</text>
+            <text class="flow-proto" x="485" y="52">HTTPS · JSON</text>
+            <text class="flow-proto" x="740" y="52">WebSocket</text>
+            <circle class="flow-packet" r="5.5"><animateMotion dur="2.2s" repeatCount="indefinite" path="M20 70 H 960"/></circle>
+            <circle class="flow-packet" r="5.5" opacity=".6"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" path="M20 70 H 960"/></circle>
+          </svg>
+          <div class="flow-steps">
+            <div><b>01 · MĚŘENÍ</b><p>Senzor převede svět na čísla: polohu, vzdálenost, náklon.</p></div>
+            <div><b>02 · PŘENOS</b><p>Čísla se zabalí do paketů a pošlou po síti.</p></div>
+            <div><b>03 · ZPRACOVÁNÍ</b><p>Server zkontroluje data a rozhodne, co dál.</p></div>
+            <div><b>04 · ZOBRAZENÍ</b><p>Z čísel vznikne mapa, graf nebo spuštěná akce.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= JAK UČÍME ================= -->
+    <section class="section" id="jak-ucime" aria-labelledby="h-ucime">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Jak učíme</span>
+          <h2 id="h-ucime">Skutečné technologie, srozumitelně a s rukama na klávesnici.</h2>
+        </div>
+        <div class="grid grid-3">
+          <article class="card" data-reveal>
+            <div class="card-icon"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#sparkle"/></svg></div>
+            <h3>Nezjednodušujeme do ztracena</h3>
+            <p>Pracujeme se skutečnými pojmy: HTTP, JSON, GNSS, LiDAR, veřejný klíč. Složité věci vysvětlujeme přirovnáním a pokusem, ne zkrácením pravdy.</p>
+          </article>
+          <article class="card" data-reveal style="--d:80ms">
+            <div class="card-icon lime"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg></div>
+            <h3>Praxe před výkladem</h3>
+            <p>Ke každému tématu patří laboratoř, kde žák klikne, změní parametr a hned vidí důsledek. Chyby jsou vítané – v simulaci nic nespadne.</p>
+          </article>
+          <article class="card" data-reveal style="--d:160ms">
+            <div class="card-icon amber"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#laptop"/></svg></div>
+            <h3>Stačí prohlížeč</h3>
+            <p>Laboratoře jsou odlehčené, běží bez instalace a zvládnou i starší školní počítače. Výsledek žák otevře doma stejným odkazem.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LABORATOŘE ================= -->
+    <section class="section section-alt" id="laborator" aria-labelledby="h-lab">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Laboratoře</span>
+          <h2 id="h-lab">Čtyři interaktivní laboratoře. Otevřete je hned.</h2>
+          <p class="lead">Slouží jako součást workshopu, ale učitelé je mohou použít i ve vlastní hodině. Každá má tlačítko pro obnovení a rozbalovací vysvětlení „Jak to funguje v praxi?“.</p>
+        </div>
+        <div class="grid grid-2">
+          <a class="card lab-card" href="/lab/jak-mluvi-zarizeni/" data-reveal>
+            <div class="preview">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <rect class="pv-fill" x="16" y="52" width="62" height="46" rx="10"/><text class="pv-text" x="47" y="80" text-anchor="middle">dron</text>
+                <rect class="pv-fill" x="162" y="52" width="62" height="46" rx="10"/><text class="pv-text" x="193" y="80" text-anchor="middle">server</text>
+                <path class="pv-stroke" d="M82 75 H158" stroke-dasharray="5 7"><animate attributeName="stroke-dashoffset" from="0" to="-24" dur="1s" repeatCount="indefinite"/></path>
+                <text class="pv-text" x="120" y="62" text-anchor="middle">POST {…}</text>
+                <circle r="5" fill="var(--lime)"><animateMotion dur="1.8s" repeatCount="indefinite" path="M82 75 H158"/></circle>
+                <text class="pv-text" x="120" y="124" text-anchor="middle" fill="var(--lime)">201 Created</text>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Jak mluví zařízení</h3>
+              <p>Pošli požadavek a sleduj DNS, spojení, JSON i odpověď serveru. Pak v datech udělej chybu a podívej se, jak na ni server zareaguje.</p>
+              <div class="tag-row"><span class="chip">API</span><span class="chip">HTTP</span><span class="chip">JSON</span></div>
+              <span class="go">Otevřít laboratoř <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#arrow-right"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card lab-card" href="/lab/senzory-a-svet/" data-reveal style="--d:80ms">
+            <div class="preview">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <g class="pv-stroke" opacity=".5"><circle cx="120" cy="75" r="26"/><circle cx="120" cy="75" r="50"/><circle cx="120" cy="75" r="70" opacity=".6"/></g>
+                <g class="pv-sweep"><path d="M120 75 L 190 75" stroke="var(--lime)" stroke-width="2.5" stroke-linecap="round"/><path d="M120 75 L 190 75 A70 70 0 0 0 183 52 Z" fill="var(--lime)" opacity=".16"/></g>
+                <circle class="pv-blink" cx="165" cy="48" r="4" fill="var(--amber)"/><circle class="pv-blink" cx="84" cy="100" r="4" fill="var(--amber)"/><circle class="pv-blink" cx="150" cy="108" r="4" fill="var(--amber)"/>
+                <circle cx="120" cy="75" r="5" fill="var(--cyan)"/>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Senzory a svět</h3>
+              <p>Jak se z časových signálů družic určí poloha, jak LiDAR kreslí mapu místnosti a jak telefon pozná, že ho nakláníš.</p>
+              <div class="tag-row"><span class="chip">GNSS</span><span class="chip">LiDAR</span><span class="chip">Akcelerometr</span></div>
+              <span class="go">Otevřít laboratoř <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#arrow-right"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card lab-card" href="/lab/sifry-a-binarka/" data-reveal>
+            <div class="preview">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <text class="pv-text" x="120" y="48" text-anchor="middle" fill="var(--cyan)" style="font-size:15px">01000001 01101000</text>
+                <text class="pv-text" x="120" y="72" text-anchor="middle" style="font-size:15px" opacity=".6">01101111 01101010</text>
+                <path d="M104 88 l16 14 16-14" fill="none" stroke="var(--amber)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="120" y="130" text-anchor="middle" fill="var(--lime)" style="font:700 22px var(--mono)">Ahoj</text>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Šifry a binárka</h3>
+              <p>Převeď text i obrázek na bity, rozlušti Caesarovu šifru a vyzkoušej, proč stačí zveřejnit klíč k zámku, ale ne ke dveřím.</p>
+              <div class="tag-row"><span class="chip">Binárka</span><span class="chip">UTF-8</span><span class="chip">Veřejný klíč</span></div>
+              <span class="go">Otevřít laboratoř <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#arrow-right"/></svg></span>
+            </div>
+          </a>
+
+          <a class="card lab-card" href="/lab/logika-a-automatizace/" data-reveal style="--d:80ms">
+            <div class="preview">
+              <svg viewBox="0 0 240 150" aria-hidden="true">
+                <rect class="pv-fill" x="10" y="55" width="58" height="40" rx="9"/><text class="pv-text" x="39" y="79" text-anchor="middle">teplota</text>
+                <rect class="pv-fill" x="88" y="55" width="58" height="40" rx="9"/><text class="pv-text" x="117" y="79" text-anchor="middle">&gt; 28 °C</text>
+                <path class="pv-stroke" d="M68 75 H88 M146 75 H166" stroke-dasharray="4 5"><animate attributeName="stroke-dashoffset" from="0" to="-18" dur="0.9s" repeatCount="indefinite"/></path>
+                <g class="pv-fan"><circle cx="196" cy="75" r="21" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/><path d="M196 75 C186 70 186 58 196 56 C204 60 204 70 196 75 M196 75 C206 80 218 78 218 68 M196 75 C190 84 196 94 186 92" fill="var(--lime)" opacity=".85" stroke="none"/><path d="M196 75 L 196 56 M196 75 L 214 82 M196 75 L 180 86" stroke="var(--lime)" stroke-width="5" stroke-linecap="round"/></g>
+              </svg>
+            </div>
+            <div class="body">
+              <h3>Logika a automatizace</h3>
+              <p>Spojuj bloky „když – pak“ a postav parkovací senzor, chytrý ventilátor nebo poplach, který pošle webhook.</p>
+              <div class="tag-row"><span class="chip">IoT</span><span class="chip">Podmínky</span><span class="chip">Webhook</span></div>
+              <span class="go">Otevřít laboratoř <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#arrow-right"/></svg></span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FORMÁTY ================= -->
+    <section class="section" id="formaty" aria-labelledby="h-formaty">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Formáty</span>
+          <h2 id="h-formaty">Dvě cesty, jak začít.</h2>
+          <p class="lead">Pro školy připravujeme workshopy přímo na místě, pro jednotlivce individuální online výuku. Obsah je stejný, mění se tempo a forma.</p>
+        </div>
+        <div class="grid grid-2">
+          <article class="card format" data-reveal>
+            <div class="card-icon"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#school"/></svg></div>
+            <h3>Pro školy: workshop ve vaší škole</h3>
+            <div class="tag-row"><span class="chip cyan">Skupinově</span><span class="chip">Na místě (IRL)</span></div>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Workshopy pro třídy, kroužky i projektové dny.</li>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Témata přizpůsobíme věku: od 1. stupně ZŠ po střední školy.</li>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Učitel nemusí být IT odborník, vše potřebné připravíme.</li>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Laboratoře zůstávají škole k dispozici i po workshopu.</li>
+            </ul>
+            <a class="btn btn-primary" href="#rezervace" data-preset="skupinovy">Poptat workshop pro školu</a>
+          </article>
+          <article class="card format" data-reveal style="--d:80ms">
+            <div class="card-icon lime"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#user"/></svg></div>
+            <h3>Pro rodiče: individuální online mentoring</h3>
+            <div class="tag-row"><span class="chip lime">1 na 1</span><span class="chip">Online</span></div>
+            <ul>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Lekce přes videohovor, jen mentor a žák.</li>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Tempo i témata podle zájmu dítěte.</li>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Malé projekty, na které žák naváže i sám doma.</li>
+              <li><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#check"/></svg>Vhodné pro zvídavé žáky, kterým běžná výuka nestačí.</li>
+            </ul>
+            <a class="btn btn-primary" href="#rezervace" data-preset="individualni">Domluvit individuální výuku</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= REZERVACE ================= -->
+    <section class="section section-alt" id="rezervace" aria-labelledby="h-rez">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Rezervace</span>
+          <h2 id="h-rez">Poskládejte si workshop a pošlete poptávku.</h2>
+          <p class="lead">Vyberte formát a téma, shrnutí vpravo se mění podle vás. Potom doplňte kontakt a my se ozveme s konkrétní nabídkou.</p>
+        </div>
+
+        <!--
+          ===================== NASTAVENÍ FORMULÁŘE =====================
+          1) FORMSPREE: v atributu "action" nahraďte YOUR_FORMSPREE_ID svým ID formuláře
+             (https://formspree.io → New form → zkopírujte kód z URL, např. "xqkrabcd").
+          2) HCAPTCHA: v <div class="h-captcha"> nahraďte YOUR_HCAPTCHA_SITE_KEY svým Site Key
+             (https://dashboard.hcaptcha.com → Sites). Secret Key vložte ve Formspree:
+             Form → Settings → Enable CAPTCHA → hCaptcha. Na localhostu hCaptcha nefunguje
+             – testujte přes zápis v hosts souboru nebo až na nasazené doméně.
+          Bez těchto dvou hodnot formulář zobrazí srozumitelnou českou poznámku a nic neodešle.
+          ===============================================================
+        -->
+        <form id="booking-form" action="https://formspree.io/f/moewydpq" method="POST" data-reveal>
+          <div class="booking-grid">
+            <div>
+              <fieldset class="step">
+                <legend><span class="step-n">1</span> Formát</legend>
+                <div class="seg" role="radiogroup" aria-label="Formát výuky">
+                  <label><input type="radio" name="format" value="Skupinový workshop ve škole (IRL)" data-key="skupinovy" checked><span><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#school"/></svg> Skupinový workshop ve škole (IRL)</span></label>
+                  <label><input type="radio" name="format" value="Individuální mentoring (online)" data-key="individualni"><span><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#laptop"/></svg> Individuální mentoring (online)</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend><span class="step-n">2</span> Pro koho</legend>
+                <div class="seg" role="radiogroup" aria-label="Cílová skupina">
+                  <label><input type="radio" name="skupina" value="1. stupeň ZŠ" data-key="zs1"><span>1. stupeň ZŠ</span></label>
+                  <label><input type="radio" name="skupina" value="2. stupeň ZŠ" data-key="zs2" checked><span>2. stupeň ZŠ</span></label>
+                  <label><input type="radio" name="skupina" value="Střední škola" data-key="ss"><span>Střední škola</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend><span class="step-n">3</span> Téma</legend>
+                <div class="picks">
+                  <label class="pick"><input type="radio" name="modul" value="Jak mluví zařízení (API a data v síti)" data-key="api" checked><span class="box"><b>Jak mluví zařízení</b><small>API, HTTP, JSON, latence</small></span></label>
+                  <label class="pick"><input type="radio" name="modul" value="Senzory a svět (GNSS, LiDAR, mapy)" data-key="senzory"><span class="box"><b>Senzory a svět</b><small>GNSS, LiDAR, akcelerometr</small></span></label>
+                  <label class="pick"><input type="radio" name="modul" value="Šifry a binárka (kódování, šifrování)" data-key="sifry"><span class="box"><b>Šifry a binárka</b><small>bity, UTF-8, veřejný klíč</small></span></label>
+                  <label class="pick"><input type="radio" name="modul" value="Logika a automatizace (IoT)" data-key="logika"><span class="box"><b>Logika a automatizace</b><small>podmínky, webhooky, IoT</small></span></label>
+                  <label class="pick"><input type="radio" name="modul" value="Kombinovaný blok (výběr z více témat)" data-key="mix"><span class="box"><b>Kombinovaný blok</b><small>delší program z více témat</small></span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend><span class="step-n">4</span> Rozsah a termín</legend>
+                <div class="form-cols">
+                  <div class="field" id="size-field">
+                    <label for="velikost">Přibližný počet žáků: <span class="size-out" id="size-out">24</span></label>
+                    <input type="range" id="velikost" name="pocet_zaku" min="6" max="120" step="1" value="24">
+                    <p class="hint">Třída bývá 15–30 žáků. Větší skupiny rozdělíme do bloků.</p>
+                  </div>
+                  <div class="field">
+                    <label for="mesic">Preferovaný měsíc</label>
+                    <select id="mesic" name="preferovany_mesic"><option value="Podle domluvy">Podle domluvy</option></select>
+                    <p class="hint">Přesný termín doladíme spolu.</p>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend><span class="step-n">5</span> Kontakt</legend>
+                <div class="form-cols">
+                  <div class="field">
+                    <label for="jmeno">Jméno a příjmení <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="jmeno" name="jmeno" autocomplete="name" required aria-describedby="e-jmeno">
+                    <div class="field-err" id="e-jmeno" role="alert"></div>
+                  </div>
+                  <div class="field">
+                    <label for="email">E-mail <span class="req" aria-hidden="true">*</span></label>
+                    <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+                    <div class="field-err" id="e-email" role="alert"></div>
+                  </div>
+                  <div class="field">
+                    <label for="telefon">Telefon <span class="muted">(nepovinné)</span></label>
+                    <input type="tel" id="telefon" name="telefon" autocomplete="tel" inputmode="tel">
+                  </div>
+                  <div class="field">
+                    <label for="skola" id="skola-label">Škola <span class="req" aria-hidden="true">*</span></label>
+                    <input type="text" id="skola" name="skola" autocomplete="organization" aria-describedby="e-skola">
+                    <div class="field-err" id="e-skola" role="alert"></div>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="zprava">Doplňující zpráva <span class="muted">(nepovinné)</span></label>
+                  <textarea id="zprava" name="zprava" rows="4" placeholder="Např. dostupné vybavení, věk žáků, co by je mělo zajímat…"></textarea>
+                </div>
+
+                <!-- honeypot proti robotům (Formspree ho rozpozná podle názvu _gotcha) -->
+                <div class="honeypot" aria-hidden="true"><label>Nevyplňovat <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+                <input type="hidden" name="_subject" value="Nová poptávka z geodrona.cz">
+                <input type="hidden" name="souhrn" id="souhrn" value="">
+
+                <div class="field" style="margin-bottom:0">
+                  <label class="check" for="gdpr">
+                    <input type="checkbox" id="gdpr" name="souhlas_gdpr" value="ano" required aria-describedby="e-gdpr">
+                    <span>Souhlasím se zpracováním osobních údajů za účelem vyřízení poptávky. Podrobnosti najdete v <a href="/ochrana-osobnich-udaju/" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>. <span class="req" aria-hidden="true">*</span></span>
+                  </label>
+                  <div class="field-err" id="e-gdpr" role="alert"></div>
+                </div>
+
+                <div class="captcha-wrap">
+                  <div class="h-captcha" data-sitekey="bbcaa156-c310-4f1c-b406-86dad29230e4"></div>
+                  <div class="field-err" id="e-captcha" role="alert"></div>
+                </div>
+
+                <button class="btn btn-primary" type="submit" id="submit-btn" data-magnetic>
+                  <span>Odeslat poptávku</span> <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#send"/></svg>
+                </button>
+                <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+              </fieldset>
+            </div>
+
+            <aside class="summary" aria-label="Shrnutí poptávky" aria-live="polite">
+              <h3><svg class="i" aria-hidden="true" style="color:var(--accent)"><use href="/assets/img/icons.svg#sparkle"/></svg> Váš workshop v kostce</h3>
+              <div class="muted" style="font-size:.85rem">Orientační délka bloku</div>
+              <div class="big" id="sum-duration">90 min</div>
+              <div class="timeline" aria-hidden="true" id="sum-bar"><span style="flex-grow:20"></span><span style="flex-grow:45"></span><span style="flex-grow:25"></span><span style="flex-grow:10"></span></div>
+              <div class="tl-legend" aria-hidden="true"><span><i style="background:var(--cyan)"></i>Úvod</span><span><i style="background:var(--lime)"></i>Pokusy</span><span><i style="background:var(--amber)"></i>Výzva</span><span><i style="background:var(--violet)"></i>Shrnutí</span></div>
+              <dl style="margin-top:14px">
+                <div class="r"><dt>Formát</dt><dd id="sum-format">–</dd></div>
+                <div class="r"><dt>Kde</dt><dd id="sum-place">–</dd></div>
+                <div class="r"><dt>Pro koho</dt><dd id="sum-target">–</dd></div>
+                <div class="r"><dt>Téma</dt><dd id="sum-topic">–</dd></div>
+                <div class="r"><dt>Počet žáků</dt><dd id="sum-size">–</dd></div>
+                <div class="r"><dt>Termín</dt><dd id="sum-month">–</dd></div>
+              </dl>
+              <p class="fine" id="sum-note">Údaje jsou orientační. Přesný rozsah a cenu doladíme po odeslání poptávky.</p>
+            </aside>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="cols">
+        <div>
+          <a class="brand" href="/" aria-label="Geodrona – úvodní stránka"><svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#070b14"/><g stroke="#22d3ee" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M32 37L16 23M32 37l16-14M32 37L16 51M32 37l16 14"/></g><g fill="#070b14" stroke="#22d3ee" stroke-width="3.2"><circle cx="14" cy="21" r="6.5"/><circle cx="50" cy="21" r="6.5"/><circle cx="14" cy="53" r="6.5"/><circle cx="50" cy="53" r="6.5"/></g><circle cx="32" cy="37" r="7" fill="#22d3ee"/><circle cx="32" cy="17" r="2.6" fill="#a3e635"/><path d="M25.5 11.5Q32 5.5 38.5 11.5" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/></svg><span>Geodrona</span></a>
+          <p style="margin-top:14px;max-width:38ch">Praktické technologie, data a prostorová gramotnost pro žáky základních a středních škol.</p>
+        </div>
+        <div>
+          <h4>Laboratoře</h4>
+          <ul>
+            <li><a href="/lab/jak-mluvi-zarizeni/">Jak mluví zařízení</a></li>
+            <li><a href="/lab/senzory-a-svet/">Senzory a svět</a></li>
+            <li><a href="/lab/sifry-a-binarka/">Šifry a binárka</a></li>
+            <li><a href="/lab/logika-a-automatizace/">Logika a automatizace</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Geodrona</h4>
+          <ul>
+            <li><a href="/#jak-ucime">Jak učíme</a></li>
+            <li><a href="/#formaty">Formáty</a></li>
+            <li><a href="/#rezervace">Rezervace</a></li>
+            <li><a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="legal"><span>© 2026 Geodrona · geodrona.cz</span><span>Bez analytických a reklamních cookies.</span></div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/core.js"></script>
+  <script src="/assets/js/hero.js"></script>
+  <script src="/assets/js/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Geodrona – styly úvodní stránky (hero, tok dat, karty laboratoří, rezervace)
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.hero { padding: clamp(40px, 6vw, 84px) 0 clamp(56px, 7vw, 96px); overflow: hidden; }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto -10%; height: 90%; pointer-events: none; z-index: 0;
+  background:
+    radial-gradient(40% 50% at 20% 20%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 70%),
+    radial-gradient(34% 44% at 85% 10%, color-mix(in srgb, var(--lime) 11%, transparent), transparent 70%),
+    radial-gradient(30% 40% at 60% 70%, color-mix(in srgb, var(--amber) 8%, transparent), transparent 70%);
+}
+.hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); align-items: center; }
+.hero h1 { margin-bottom: 22px; }
+.hero .lead { margin-bottom: 30px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 26px; }
+.hero-stage { position: relative; aspect-ratio: 1 / 0.92; border-radius: var(--radius-l); border: 1px solid var(--line-strong); background: var(--bg-2); box-shadow: var(--glow); overflow: hidden; }
+.hero-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: crosshair; }
+.hero-hint { position: absolute; top: 12px; right: 14px; font-family: var(--mono); font-size: 0.74rem; color: var(--muted); display: flex; align-items: center; gap: 8px; pointer-events: none; background: color-mix(in srgb, var(--bg) 70%, transparent); padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); }
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .hero-stage { aspect-ratio: 1 / 0.86; }
+}
+
+/* ---------- Tok dat (SVG stroke-dashoffset) ---------- */
+.flow { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-l); padding: 26px 22px 8px; box-shadow: var(--shadow-1); }
+.flow svg { width: 100%; height: auto; overflow: visible; }
+.flow-line { fill: none; stroke: var(--cyan); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 7 11; animation: dash 1.1s linear infinite; opacity: 0.85; }
+.flow-line.l2 { stroke: var(--lime); animation-duration: 1.5s; }
+.flow-line.l3 { stroke: var(--amber); animation-duration: 0.9s; }
+@keyframes dash { to { stroke-dashoffset: -36; } }
+.flow-node rect { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.5; }
+.flow-node text { fill: var(--text); font: 700 15px var(--font); text-anchor: middle; }
+.flow-node .sub { fill: var(--muted); font: 500 12px var(--mono); }
+.flow-proto { fill: var(--text-2); font: 600 12px var(--mono); text-anchor: middle; }
+.flow-packet { fill: var(--lime); }
+.flow-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 14px 6px 20px; }
+.flow-steps b { display: block; color: var(--accent); font-family: var(--mono); font-size: 0.8rem; margin-bottom: 4px; }
+.flow-steps p { margin: 0; color: var(--text-2); font-size: 0.93rem; line-height: 1.5; }
+@media (max-width: 780px) { .flow-steps { grid-template-columns: repeat(2, 1fr); } .flow { padding-inline: 12px; } }
+@media (prefers-reduced-motion: reduce) { .flow-packet { display: none; } .flow-line { animation: none; } }
+
+/* ---------- Formáty ---------- */
+.format { display: flex; flex-direction: column; }
+.format ul { list-style: none; padding: 0; margin: 14px 0 22px; display: grid; gap: 10px; }
+.format li { display: flex; gap: 11px; color: var(--text-2); font-size: 0.99rem; }
+.format li .i { color: var(--lime); margin-top: 3px; }
+.format .btn { margin-top: auto; align-self: flex-start; }
+.format .tag-row { margin: 0 0 18px; }
+
+/* ---------- Karty laboratoří (náhledy) ---------- */
+.lab-card { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+.lab-card .preview { height: 150px; background: var(--bg-2); border-bottom: 1px solid var(--line); display: grid; place-items: center; position: relative; overflow: hidden; }
+.lab-card .preview svg { width: 100%; height: 100%; }
+.lab-card .body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.lab-card .body p { color: var(--text-2); font-size: 0.97rem; }
+.lab-card .go { margin-top: auto; padding-top: 6px; }
+.lab-card:hover .go .i { transform: translateX(4px); }
+.go .i { transition: transform 0.25s var(--ease); }
+.pv-stroke { stroke: var(--cyan); fill: none; stroke-width: 2; }
+.pv-text { fill: var(--text-2); font: 600 11px var(--mono); }
+.pv-fill { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.5; }
+.pv-sweep { transform-origin: 120px 75px; animation: sweep 3.2s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.pv-fan { transform-origin: 196px 75px; animation: sweep 0.9s linear infinite; }
+.pv-blink { animation: blink 2.4s ease-in-out infinite; }
+.pv-blink:nth-of-type(2) { animation-delay: 0.7s; } .pv-blink:nth-of-type(3) { animation-delay: 1.3s; }
+@keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .pv-sweep, .pv-fan, .pv-blink { animation: none; } }
+
+/* ---------- Rezervační konfigurátor ---------- */
+.booking-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.9fr); gap: 28px; align-items: start; }
+@media (max-width: 980px) { .booking-grid { grid-template-columns: 1fr; } }
+fieldset.step { border: 1px solid var(--line); background: var(--surface); border-radius: var(--radius-l); padding: 22px 24px 24px; margin: 0 0 18px; min-width: 0; }
+fieldset.step legend { padding: 0 10px; margin-left: -10px; font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 12px; }
+.step-n { width: 28px; height: 28px; display: inline-grid; place-items: center; border-radius: 9px; background: var(--accent); color: var(--accent-ink); font-family: var(--mono); font-size: 0.85rem; }
+.picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+.pick { margin: 0; position: relative; cursor: pointer; }
+.pick input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.pick .box { display: block; height: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--bg-2); transition: border-color 0.2s, background 0.2s, transform 0.3s var(--ease), box-shadow 0.25s; }
+.pick:hover .box { transform: translateY(-2px); border-color: var(--accent); }
+.pick input:checked + .box { border-color: var(--accent); background: var(--accent-soft); box-shadow: var(--glow); }
+.pick input:focus-visible + .box { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick b { display: block; color: var(--text); font-size: 0.98rem; line-height: 1.25; margin-bottom: 3px; }
+.pick small { color: var(--muted); font-size: 0.84rem; line-height: 1.35; display: block; }
+.form-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 18px; }
+@media (max-width: 640px) { .form-cols { grid-template-columns: 1fr; } }
+.size-out { font-family: var(--mono); font-weight: 700; color: var(--accent); }
+.check { display: flex; gap: 12px; align-items: flex-start; font-weight: 500; font-size: 0.93rem; color: var(--text-2); cursor: pointer; margin: 0; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex: none; }
+.captcha-wrap { margin: 18px 0 6px; min-height: 78px; }
+.dev-note { border: 1px dashed var(--amber); color: var(--amber); background: var(--amber-soft); border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; margin-top: 10px; }
+.honeypot { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { margin-top: 16px; }
+
+.summary { position: sticky; top: calc(var(--header-h) + 18px); background: linear-gradient(180deg, var(--surface-2), var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); border-radius: var(--radius-l); padding: 24px; box-shadow: var(--glow); }
+@media (max-width: 980px) { .summary { position: static; } }
+.summary h3 { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; margin-bottom: 16px; }
+.summary dl { margin: 0; display: grid; gap: 0; }
+.summary .r { display: flex; justify-content: space-between; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.95rem; }
+.summary .r:last-child { border-bottom: 0; }
+.summary dt { color: var(--muted); } .summary dd { margin: 0; text-align: right; font-weight: 650; color: var(--text); }
+.summary .big { font-family: var(--mono); font-size: 2.1rem; font-weight: 700; color: var(--accent); line-height: 1; margin: 6px 0 4px; }
+.timeline { display: flex; height: 12px; border-radius: 8px; overflow: hidden; gap: 3px; margin: 14px 0 8px; }
+.timeline span { display: block; height: 100%; border-radius: 4px; transition: flex-grow 0.5s var(--ease); }
+.timeline span:nth-child(1) { background: var(--cyan); } .timeline span:nth-child(2) { background: var(--lime); } .timeline span:nth-child(3) { background: var(--amber); } .timeline span:nth-child(4) { background: var(--violet); }
+.tl-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 0.8rem; color: var(--muted); }
+.tl-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 6px; }
+.summary .fine { color: var(--muted); font-size: 0.82rem; margin: 14px 0 0; }
+.success-card { text-align: center; padding: 34px 22px; }
+.success-card .tick { width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%; background: var(--lime-soft); color: var(--lime); display: grid; place-items: center; }
+.success-card .tick .i { width: 32px; height: 32px; stroke-width: 2.6; }

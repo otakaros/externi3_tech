@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="/assets/js/theme-init.js"></script>
+  <title>Jak mluví zařízení | Laboratoř Geodrona: DNS, HTTP a JSON na vlastní oči</title>
+  <meta name="description" content="Interaktivní vizualizace jednoho požadavku: DNS, TCP a TLS spojení, HTTP, JSON a odpověď serveru. Uprav data, zhoršuj síť a sleduj, jak server reaguje.">
+  <link rel="canonical" href="https://geodrona.cz/lab/jak-mluvi-zarizeni/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta property="og:title" content="Jak mluví zařízení | Laboratoř Geodrona">
+  <meta property="og:description" content="Pošli požadavek a sleduj DNS, spojení, JSON i odpověď serveru. Pak v datech udělej chybu a uvidíš, jak server zareaguje.">
+  <meta property="og:url" content="https://geodrona.cz/lab/jak-mluvi-zarizeni/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:image" content="https://geodrona.cz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Geodrona – laboratoř Jak mluví zařízení">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Jak mluví zařízení | Laboratoř Geodrona">
+  <meta name="twitter:description" content="Pošli požadavek a sleduj DNS, spojení, JSON i odpověď serveru.">
+  <meta name="twitter:image" content="https://geodrona.cz/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/lab/jak-mluvi-zarizeni/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Geodrona", "item": "https://geodrona.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Laboratoře", "item": "https://geodrona.cz/lab/" },
+        { "@type": "ListItem", "position": 3, "name": "Jak mluví zařízení", "item": "https://geodrona.cz/lab/jak-mluvi-zarizeni/" } ] },
+      { "@type": "LearningResource", "name": "Jak mluví zařízení – vizualizace API požadavku",
+        "description": "Interaktivní simulace jednoho HTTP požadavku: DNS, TCP, TLS, JSON a odpověď serveru s nastavitelnou kvalitou sítě.",
+        "url": "https://geodrona.cz/lab/jak-mluvi-zarizeni/", "inLanguage": "cs", "learningResourceType": "interaktivní simulace",
+        "educationalLevel": "Základní a střední škola", "teaches": ["DNS", "HTTP", "JSON", "latence sítě"],
+        "provider": { "@id": "https://geodrona.cz/#organization" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Geodrona – úvodní stránka">
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#070b14"/><g stroke="#22d3ee" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M32 37L16 23M32 37l16-14M32 37L16 51M32 37l16 14"/></g><g fill="#070b14" stroke="#22d3ee" stroke-width="3.2"><circle cx="14" cy="21" r="6.5"/><circle cx="50" cy="21" r="6.5"/><circle cx="14" cy="53" r="6.5"/><circle cx="50" cy="53" r="6.5"/></g><circle cx="32" cy="37" r="7" fill="#22d3ee"/><circle cx="32" cy="17" r="2.6" fill="#a3e635"/><path d="M25.5 11.5Q32 5.5 38.5 11.5" fill="none" stroke="#a3e635" stroke-width="3" stroke-linecap="round"/></svg>
+        <span>Geodrona</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="/#jak-ucime">Jak učíme</a>
+        <a href="/lab/" aria-current="page">Laboratoře</a>
+        <a href="/#formaty">Formáty</a>
+        <a class="nav-cta" href="/#rezervace">Domluvit termín</a>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim"><svg class="i i-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg><svg class="i i-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <div class="wrap">
+      <section class="lab-head">
+        <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Geodrona</a><span aria-hidden="true">/</span><a href="/lab/">Laboratoře</a><span aria-hidden="true">/</span><span aria-current="page">Jak mluví zařízení</span></nav>
+        <span class="eyebrow">Laboratoř 01 · API a síť</span>
+        <h1>Jak mluví zařízení</h1>
+        <p class="lead">Dron, meteostanice nebo mobilní aplikace – všechny posílají serveru stejný druh zprávy. Pošli ji, sleduj její cestu a pak v ní udělej chybu. Simulace je celá v prohlížeči, žádná skutečná data se neodesílají.</p>
+      </section>
+
+      <div class="lab-layout two">
+        <!-- ============ LEVÝ SLOUPEC ============ -->
+        <div class="stack">
+          <section class="panel" aria-labelledby="h-zadani">
+            <div class="panel-h">
+              <h2 id="h-zadani"><span class="chip cyan">1</span> Co budeme posílat?</h2>
+              <button class="btn btn-ghost btn-sm" type="button" id="btn-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit výchozí stav</button>
+            </div>
+            <div class="panel-b stack">
+              <div class="seg" role="radiogroup" aria-label="Scénář" id="scenario-seg">
+                <label><input type="radio" name="scenario" value="dron" checked><span>Dron → telemetrie</span></label>
+                <label><input type="radio" name="scenario" value="meteo"><span>Meteostanice → měření</span></label>
+                <label><input type="radio" name="scenario" value="pocasi"><span>Aplikace → počasí</span></label>
+              </div>
+
+              <div class="endpoint" aria-live="polite"><span class="method" id="ep-method">POST</span><span class="url" id="ep-url">https://api.dron.example/v1/telemetrie</span></div>
+
+              <div class="toolbar">
+                <div class="ctl">
+                  <span class="label" id="lbl-net">Kvalita sítě</span>
+                  <div class="seg" role="radiogroup" aria-labelledby="lbl-net">
+                    <label><input type="radio" name="net" value="wifi" checked><span>Wi-Fi</span></label>
+                    <label><input type="radio" name="net" value="lte"><span>Mobil 4G</span></label>
+                    <label><input type="radio" name="net" value="weak"><span>Slabý signál</span></label>
+                  </div>
+                </div>
+                <label class="switch"><input type="checkbox" id="sw-auth" checked><span class="track"></span>Hlavička Authorization (API klíč)</label>
+                <label class="switch"><input type="checkbox" id="sw-slow" checked><span class="track"></span>Zpomalený záběr</label>
+              </div>
+
+              <div id="editor-post">
+                <div class="row" style="justify-content:space-between;margin-bottom:7px">
+                  <label for="payload" style="margin:0">Data (JSON) – můžeš je přepsat</label>
+                  <span class="chip" id="json-state">JSON je v pořádku</span>
+                </div>
+                <textarea id="payload" class="json-editor" spellcheck="false" autocomplete="off" autocapitalize="off" rows="11" aria-describedby="json-msg"></textarea>
+                <div class="field-err" id="json-msg" role="status"></div>
+                <div class="breakers" id="breakers" aria-label="Rychlé rozbití dat"></div>
+              </div>
+
+              <div id="editor-get" hidden>
+                <label for="mesto">Parametr <code>mesto</code> v adrese</label>
+                <input type="text" id="mesto" value="Plzeň" autocomplete="off" spellcheck="false">
+                <p class="hint">Zkus „Plzen“ bez háčku, nebo „Atlantis“. Adresa se zapisuje v kódování URL (viz nahoře).</p>
+              </div>
+
+              <div class="btn-row">
+                <button class="btn btn-primary" type="button" id="btn-send" data-magnetic><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#play"/></svg> Odeslat požadavek</button>
+                <span class="hint" style="margin:0">Zkratka: Ctrl + Enter v poli s daty</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-cesta">
+            <div class="panel-h">
+              <h2 id="h-cesta"><span class="chip cyan">2</span> Cesta paketů</h2>
+              <div class="total" aria-live="polite"><span class="muted">Celkem</span> <b id="total-ms">–</b></div>
+            </div>
+            <div class="panel-b">
+              <div class="stage net-stage">
+                <svg id="net" viewBox="0 0 760 320" role="img" aria-label="Schéma: zařízení komunikuje s DNS serverem a se serverem API. Zobrazuje putování paketů.">
+                  <path id="p-dns" class="route" d="M110 190 C 120 110, 200 65, 310 65"/>
+                  <path id="p-srv" class="route" d="M160 232 H600"/>
+                  <g class="node" id="n-dev"><rect x="20" y="190" width="140" height="84" rx="16"/><text class="t1" x="90" y="226">Zařízení</text><text class="t2" id="sub-dev" x="90" y="248">DRON-07</text></g>
+                  <g class="node" id="n-dns"><rect x="310" y="30" width="140" height="70" rx="16"/><text class="t1" x="380" y="62">DNS server</text><text class="t2" x="380" y="82">překladač jmen</text></g>
+                  <g class="node" id="n-srv"><rect x="600" y="190" width="140" height="84" rx="16"/><text class="t1" x="670" y="226">Server API</text><text class="t2" id="sub-srv" x="670" y="248">203.0.113.17</text></g>
+                  <g id="pkt" class="pkt" opacity="0"><rect x="-9" y="-9" width="18" height="18" rx="4"/><text class="pl" x="0" y="-16" text-anchor="middle"></text></g>
+                  <text id="net-note" class="net-note" x="380" y="304" text-anchor="middle"></text>
+                </svg>
+              </div>
+              <ol class="steps" id="steps" aria-label="Fáze požadavku">
+                <li data-st="dns"><b>DNS</b><span>–</span></li>
+                <li data-st="tcp"><b>TCP</b><span>–</span></li>
+                <li data-st="tls"><b>TLS</b><span>–</span></li>
+                <li data-st="send"><b>Odeslání</b><span>–</span></li>
+                <li data-st="wait"><b>Čekání</b><span>–</span></li>
+                <li data-st="recv"><b>Příjem</b><span>–</span></li>
+              </ol>
+              <div class="how" data-how>
+                <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – cesta paketu <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+                <div class="how-body">
+                  <p>Než se pošlou data, musí se zařízení postupně domluvit. Každá výměna zpráv stojí <b>RTT</b> (round-trip time, čas tam a zpět). Čím horší síť, tím víc milisekund.</p>
+                  <ul>
+                    <li><b>DNS</b> – zjistí IP adresu podle jména. Odpověď si zařízení pamatuje (cache), takže druhý požadavek DNS přeskočí. Zkus odeslat dvakrát.</li>
+                    <li><b>TCP</b> – třícestné „podání ruky“ SYN, SYN-ACK, ACK. Ztracený první paket se opakuje až po dlouhém limitu (typicky 1 s).</li>
+                    <li><b>TLS</b> – dohoda na šifrování, aby data na cestě nikdo nepřečetl. U TLS 1.3 stačí jedna výměna.</li>
+                    <li><b>HTTP</b> – teprve teď letí vlastní požadavek a vrací se odpověď.</li>
+                  </ul>
+                  <p>Zapni „Slabý signál“ a posílej víckrát: občas se paket ztratí a celý požadavek se zpomalí o stovky milisekund. Přesně to řidiči zažívají, když jim v tunelu zmizí signál.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ PRAVÝ SLOUPEC ============ -->
+        <div class="stack">
+          <section class="panel" aria-labelledby="h-vodopad">
+            <div class="panel-h">
+              <h2 id="h-vodopad"><span class="chip lime">3</span> Časová osa (jako v prohlížeči F12)</h2>
+            </div>
+            <div class="panel-b">
+              <div class="waterfall" id="waterfall"></div>
+              <p class="hint" id="light-note" style="margin-top:12px">Odešli požadavek a uvidíš, kam se čas ztrácí.</p>
+              <div class="how" data-how>
+                <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – čtení časové osy <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+                <div class="how-body">
+                  <p>Stejný graf najdeš ve vývojářských nástrojích každého prohlížeče (klávesa <kbd>F12</kbd>, záložka Síť). Programátoři podle něj hledají, proč je web pomalý.</p>
+                  <p>Všimni si, že u dobré sítě tvoří největší část „čekání“ na server – to je čas, kdy server data kontroluje a zpracovává. U špatné sítě vedou ztráty paketů a opakování.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-req">
+            <div class="panel-h"><h2 id="h-req"><span class="chip amber">4</span> Požadavek (co zařízení odešle)</h2><button class="btn btn-ghost btn-sm" type="button" id="copy-req"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#copy"/></svg> Kopírovat</button></div>
+            <div class="panel-b"><pre class="code" id="raw-req" tabindex="0" aria-label="Text HTTP požadavku"></pre></div>
+          </section>
+
+          <section class="panel" aria-labelledby="h-res">
+            <div class="panel-h"><h2 id="h-res"><span class="chip rose">5</span> Odpověď serveru</h2><span class="chip" id="res-badge">čeká na odeslání</span></div>
+            <div class="panel-b stack">
+              <div class="note info" id="res-explain" hidden></div>
+              <pre class="code" id="raw-res" tabindex="0" aria-label="Text HTTP odpovědi">Zatím nic nepřišlo. Klikni na „Odeslat požadavek“.</pre>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="section" style="padding-top:10px" aria-labelledby="h-vic">
+        <h2 id="h-vic" style="font-size:1.4rem">Co se můžeš ještě naučit</h2>
+        <div class="grid grid-2">
+          <div class="how" data-how style="margin:0">
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – HTTP zpráva a JSON <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p>Zpráva má pevnou stavbu: první řádek (metoda a cesta), hlavičky, prázdný řádek a tělo. <b>JSON</b> je text se závorkami, dvojitými uvozovkami a čárkami – ale počítač je v tom přísný: jedna čárka navíc a celé tělo je neplatné.</p>
+              <p>Hlavička <code>Content-Length</code> udává počet <b>bajtů</b>, ne znaků. Zkus do názvu zařízení vložit „ř“ nebo „😀“ a sleduj, jak se číslo zvýší víc, než kolik znaků jsi přidal. Proč? To zjistíš v laboratoři <a href="/lab/sifry-a-binarka/">Šifry a binárka</a>.</p>
+              <p>V praxi se místo HTTP/1.1 často používá HTTP/2 nebo HTTP/3, které jsou binární. Smysl zůstává stejný.</p>
+            </div>
+          </div>
+          <div class="how" data-how style="margin:0">
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – stavové kódy <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <ul>
+                <li><b>2xx</b> – povedlo se (200 OK, 201 Vytvořeno).</li>
+                <li><b>400</b> – požadavek je rozbitý, server mu nerozumí (např. neplatný JSON).</li>
+                <li><b>401</b> – server neví, kdo jsi (chybí API klíč).</li>
+                <li><b>404</b> – taková adresa nebo záznam neexistuje.</li>
+                <li><b>422</b> – formát sedí, ale hodnoty ne (např. zeměpisná šířka 120°).</li>
+                <li><b>5xx</b> – chyba je na straně serveru, ne tvoje.</li>
+              </ul>
+              <p>Dobré API vrací chybu <i>srozumitelně</i>: ne jen „selhalo“, ale i které pole a proč. Programátor ušetří hodiny hledání.</p>
+            </div>
+          </div>
+        </div>
+        <div class="note" style="margin-top:20px">Server, adresy (<code>*.example</code>) i hodnoty počasí jsou <b>vymyšlené</b>. Jde o simulaci pro výuku; síť ani servery se nekontaktují. Čísla v milisekundách jsou realistická, ale generovaná náhodně.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;padding-top:0;border-top:0"><span>© 2026 Geodrona · geodrona.cz</span><span><a href="/lab/">Všechny laboratoře</a> · <a href="/#rezervace">Domluvit workshop</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></span></div>
+    </div>
+  </footer>
+  <script src="/assets/js/core.js"></script>
+  <script src="/lab/jak-mluvi-zarizeni/app.js"></script>
+</body>
+</html>

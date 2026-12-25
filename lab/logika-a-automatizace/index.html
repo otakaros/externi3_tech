@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="/assets/js/theme-init.js"></script>
+  <title>Logika a automatizace | Laboratoř Geodrona: IoT schémata podmínek a akcí</title>
+  <meta name="description" content="Spojuj senzory, podmínky a akce do schématu, které opravdu běží: chytrý ventilátor, parkovací senzor, poplach s webhookem. Interaktivní vizuální editor pro žáky ZŠ a SŠ.">
+  <link rel="canonical" href="https://geodrona.cz/lab/logika-a-automatizace/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta property="og:title" content="Logika a automatizace | Laboratoř Geodrona">
+  <meta property="og:description" content="Když senzor překročí hodnotu, pošli webhook a spusť motor. Poskládej si to vlastními bloky.">
+  <meta property="og:url" content="https://geodrona.cz/lab/logika-a-automatizace/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:image" content="https://geodrona.cz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Geodrona – laboratoř Logika a automatizace">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Logika a automatizace | Laboratoř Geodrona">
+  <meta name="twitter:description" content="Vizuální editor podmínek a akcí: senzor, logika, webhook, motor.">
+  <meta name="twitter:image" content="https://geodrona.cz/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/lab/logika-a-automatizace/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Geodrona", "item": "https://geodrona.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Laboratoře", "item": "https://geodrona.cz/lab/" },
+        { "@type": "ListItem", "position": 3, "name": "Logika a automatizace", "item": "https://geodrona.cz/lab/logika-a-automatizace/" } ] },
+      { "@type": "LearningResource", "name": "Logika a automatizace – vizuální editor IoT schémat",
+        "description": "Interaktivní editor, ve kterém žáci spojují senzory, podmínky, logické bloky a akce (motor, LED, webhook) do běžícího schématu.",
+        "url": "https://geodrona.cz/lab/logika-a-automatizace/", "inLanguage": "cs", "learningResourceType": "interaktivní simulace",
+        "educationalLevel": "Základní a střední škola", "teaches": ["podmínky", "logické operace", "hystereze", "IoT", "webhook"],
+        "provider": { "@id": "https://geodrona.cz/#organization" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Geodrona – úvodní stránka"><img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Geodrona</span></a>
+      <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="/#jak-ucime">Jak učíme</a>
+        <a href="/lab/" aria-current="page">Laboratoře</a>
+        <a href="/#formaty">Formáty</a>
+        <a class="nav-cta" href="/#rezervace">Domluvit termín</a>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim"><svg class="i i-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg><svg class="i i-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <div class="wrap">
+      <section class="lab-head">
+        <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Geodrona</a><span aria-hidden="true">/</span><a href="/lab/">Laboratoře</a><span aria-hidden="true">/</span><span aria-current="page">Logika a automatizace</span></nav>
+        <span class="eyebrow">Laboratoř 04 · IoT a automatizace</span>
+        <h1>Logika a automatizace</h1>
+        <p class="lead">Chytrý dům, parkovací senzor i zahradní zavlažování jsou jen schémata typu <b>když – pak</b>. Postav si je z bloků: spojuj výstupy se vstupy a sleduj, jak se po drátech řítí hodnoty.</p>
+      </section>
+
+      <section class="panel" aria-labelledby="h-tools">
+        <div class="panel-h"><h2 id="h-tools"><span class="chip cyan">Nástroje</span> Přidej bloky nebo načti příklad</h2>
+          <div class="btn-row">
+            <button class="btn btn-sm" type="button" id="fl-run" aria-pressed="true"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#pause"/></svg> <span>Pozastavit</span></button>
+            <button class="btn btn-ghost btn-sm" type="button" id="fl-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button>
+          </div>
+        </div>
+        <div class="panel-b stack">
+          <div class="palette" id="fl-palette" role="group" aria-label="Paleta bloků"></div>
+          <div class="toolbar">
+            <div class="ctl" style="min-width:260px"><label class="label" for="fl-preset">Příklad zapojení</label>
+              <div class="row"><select id="fl-preset" style="flex:1"></select><button class="btn btn-sm" type="button" id="fl-load">Načíst</button></div></div>
+            <label class="switch"><input type="checkbox" id="fl-sound"><span class="track"></span>Zvuk bzučáku</label>
+            <div class="btn-row">
+              <button class="btn btn-sm" type="button" id="fl-share"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#copy"/></svg> Kopírovat odkaz na schéma</button>
+              <button class="btn btn-sm" type="button" id="fl-clear"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#trash"/></svg> Vymazat plátno</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" style="margin-top:20px" aria-labelledby="h-board">
+        <div class="panel-h"><h2 id="h-board"><span class="chip lime">Plátno</span> Schéma</h2><span class="hint" style="margin:0" id="fl-count">–</span></div>
+        <div class="panel-b" style="padding:12px">
+          <div class="board" id="fl-board" tabindex="-1">
+            <div class="board-inner" id="fl-inner">
+              <svg class="wires" id="fl-svg" aria-hidden="true"><g id="fl-wires"></g><path id="fl-tmp" class="tmp" d=""/></svg>
+            </div>
+          </div>
+          <div class="note info" id="fl-hint" style="margin-top:12px" aria-live="polite"></div>
+          <p class="hint" style="margin-top:10px">Spojení vytvoříš tažením z kolečka na pravé straně bloku (výstup) do kolečka na levé straně jiného bloku (vstup). Na dotykovém displeji nebo klávesnicí: klepni na výstup, pak na vstup. Spojení zrušíš kliknutím na drát a pak na ×, klávesou Delete nebo odtažením od vstupu.</p>
+        </div>
+      </section>
+
+      <div class="grid grid-2" style="margin-top:20px">
+        <section class="panel" aria-labelledby="h-log">
+          <div class="panel-h"><h2 id="h-log"><span class="chip amber">Log</span> Odeslané webhooky (simulace)</h2><button class="btn btn-ghost btn-sm" type="button" id="wh-clear">Vymazat log</button></div>
+          <div class="panel-b"><ol class="log" id="wh-log" aria-live="polite"><li class="empty">Zatím nic neodešlo. Načti příklad „Poplach s webhookem“ a zvyš teplotu nad 30 °C.</li></ol>
+          <p class="hint" style="margin-top:10px">Nic se po internetu <b>neodesílá</b>. Webhook je tu jen nakreslený, aby bylo vidět, co by se odeslalo.</p></div>
+        </section>
+        <section class="stack">
+          <div class="how" data-how style="margin:0">
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – spouštěč, podmínka, akce <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p>Skoro každá automatizace má tři části: <b>spouštěč</b> (něco se změřilo nebo stalo), <b>podmínku</b> (je splněno, co potřebujeme?) a <b>akci</b> (co udělat). V editoru jsou to bloky zleva doprava: senzor, porovnání nebo logika, motor, LED, webhook.</p>
+              <ul>
+                <li>Hodnota se po drátu přenáší jako <b>číslo</b> nebo <b>ANO/NE</b>. Číslo větší než 0 se bere jako ANO.</li>
+                <li>Celé schéma se přepočítává 25× za sekundu. Každý blok vidí hodnoty z minulého kroku, proto se signál šíří o chvilku pomaleji. Elektronika funguje obdobně (hodinový takt).</li>
+                <li>Stejným způsobem se programuje v nástrojích jako Node-RED, Home Assistant nebo Zapier. Vizuální schéma je jen jiný zápis podmínek <code>if … then …</code>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="how" data-how style="margin:0">
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – hystereze <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p>Načti příklad <b>Chytrý ventilátor</b> a nastav hysterezi v bloku Porovnání na 0. Ventilátor začne cvakat zapnuto–vypnuto, jakmile teplota osciluje kolem prahu. Reálně by to ničilo motor i relé.</p>
+              <p><b>Hystereze</b> dává dva prahy: zapnout nad 28 °C, vypnout až pod 26 °C. Termostat v bytě, tlakový spínač čerpadla i dobíjení baterie fungují právě takto.</p>
+            </div>
+          </div>
+          <div class="how" data-how style="margin:0">
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – webhook <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p><b>Webhook</b> je internetová adresa, na kterou jedno zařízení pošle zprávu, když se něco stane (HTTP požadavek POST s daty v JSON, viz laboratoř <a href="/lab/jak-mluvi-zarizeni/">Jak mluví zařízení</a>). Druhá strana (chat, tabulka, e-mail, chytrá zásuvka) na ni reaguje.</p>
+              <p>Odesílá se <b>jen při změně z NE na ANO</b>, ne pořád, jinak by poplach zahltil příjemce. Blok proto má i ochranu proti opakování (2 s). Skutečné webhooky mají v adrese tajný klíč, proto je nikdy nezveřejňuj.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" style="margin-top:60px">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;padding-top:0;border-top:0"><span>© 2026 Geodrona · geodrona.cz</span><span><a href="/lab/">Všechny laboratoře</a> · <a href="/#rezervace">Domluvit workshop</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></span></div>
+    </div>
+  </footer>
+  <script src="/assets/js/core.js"></script>
+  <script src="/lab/logika-a-automatizace/app.js"></script>
+</body>
+</html>

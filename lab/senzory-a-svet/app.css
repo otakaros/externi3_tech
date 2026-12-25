@@ -1,0 +1,21 @@
+/* Laboratoř 02 – Senzory a svět */
+.cv-sq { aspect-ratio: 1 / 0.92; }
+.cv-room { aspect-ratio: 12 / 8.6; }
+.cv-3d { aspect-ratio: 1 / 0.9; }
+.cv-phone { aspect-ratio: 1 / 0.85; }
+.cv-plot { height: 130px; }
+.stage canvas { position: absolute; inset: 0; }
+.l2d-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 900px) { .l2d-grid { grid-template-columns: 1fr; } }
+.cv-sq canvas, .cv-3d canvas, .cv-room canvas { cursor: grab; }
+.cv-sq canvas:active, .cv-3d canvas:active, .cv-room canvas:active, .cv-phone canvas:active { cursor: grabbing; }
+.cv-phone canvas { cursor: grab; }
+
+.legend-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; color: var(--text-2); font-size: 0.86rem; align-items: center; }
+.legend-row span { display: inline-flex; align-items: center; gap: 8px; }
+.legend-row .sw { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.legend-row .sw.ring { background: transparent; border: 2.5px solid; }
+.legend-row .sw.dia { border-radius: 2px; transform: rotate(45deg) scale(0.85); }
+.legend-row .grad { width: 160px; height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--cyan), var(--lime), var(--amber)); display: inline-block; }
+.readout .k small { text-transform: none; letter-spacing: 0; font-weight: 500; }
+.stage { min-width: 0; }

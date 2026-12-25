@@ -1,0 +1,48 @@
+/* Laboratoř 01 – Jak mluví zařízení */
+.endpoint { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; font-family: var(--mono); font-size: 0.9rem; word-break: break-all; }
+.endpoint .method { background: var(--accent); color: var(--accent-ink); font-weight: 800; padding: 2px 10px; border-radius: 7px; font-size: 0.8rem; letter-spacing: 0.04em; }
+.endpoint .method.get { background: var(--lime); color: var(--bg); }
+.endpoint .url { color: var(--text); }
+
+.json-editor { font-family: var(--mono); font-size: 0.88rem; line-height: 1.55; min-height: 240px; white-space: pre; overflow: auto; tab-size: 2; }
+.json-editor.bad { border-color: var(--rose); box-shadow: 0 0 0 4px var(--rose-soft); }
+.breakers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.breakers::before { content: "Rozbij to:"; color: var(--muted); font-size: 0.85rem; font-weight: 600; margin-right: 2px; }
+.breakers button { font: inherit; font-size: 0.82rem; font-weight: 650; color: var(--amber); background: var(--amber-soft); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); border-radius: 999px; padding: 5px 12px; cursor: pointer; transition: transform 0.2s var(--ease), border-color 0.2s; }
+.breakers button:hover { transform: translateY(-1px); border-color: var(--amber); }
+.total b { font-family: var(--mono); color: var(--accent); font-size: 1.2rem; margin-left: 6px; }
+
+.net-stage { aspect-ratio: 760 / 320; }
+.net-stage svg { width: 100%; height: 100%; }
+.route { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 4 7; }
+.node rect { fill: var(--surface-2); stroke: var(--line-strong); stroke-width: 1.5; transition: stroke 0.3s, fill 0.3s; }
+.node.on rect { stroke: var(--accent); fill: var(--accent-soft); }
+.node.err rect { stroke: var(--rose); fill: var(--rose-soft); }
+.node.good rect { stroke: var(--lime); fill: var(--lime-soft); }
+.node .t1 { fill: var(--text); font: 700 15px var(--font); text-anchor: middle; }
+.node .t2 { fill: var(--muted); font: 500 12px var(--mono); text-anchor: middle; }
+.pkt rect { fill: var(--amber); }
+.pkt.c-lime rect { fill: var(--lime); } .pkt.c-cyan rect { fill: var(--cyan); } .pkt.lost rect { fill: var(--rose); }
+.pkt .pl { fill: var(--text); font: 700 12px var(--mono); paint-order: stroke; stroke: var(--bg-2); stroke-width: 4px; stroke-linejoin: round; }
+.net-note { fill: var(--amber); font: 600 13px var(--mono); }
+
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+.steps li { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 0.78rem; transition: border-color 0.25s, background 0.25s; }
+.steps li b { display: block; font-size: 0.8rem; color: var(--text-2); }
+.steps li span { font-family: var(--mono); color: var(--muted); font-size: 0.78rem; }
+.steps li.active { border-color: var(--amber); background: var(--amber-soft); }
+.steps li.done { border-color: color-mix(in srgb, var(--lime) 60%, var(--line)); }
+.steps li.done span { color: var(--lime); }
+@media (max-width: 560px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+
+.waterfall .wf-row { display: grid; grid-template-columns: 128px 1fr 86px; gap: 10px; align-items: center; padding: 6px 0; font-size: 0.86rem; }
+.wf-label { color: var(--text-2); font-weight: 600; }
+.wf-track { height: 16px; background: var(--bg-2); border-radius: 8px; position: relative; overflow: hidden; border: 1px solid var(--line); }
+.wf-bar { position: absolute; top: 0; bottom: 0; border-radius: 6px; clip-path: inset(0 100% 0 0); min-width: 3px; }
+.wf-bar.run { clip-path: inset(0 0 0 0); transition: clip-path linear; }
+.wf-bar[data-ph="dns"] { background: var(--violet); } .wf-bar[data-ph="tcp"] { background: var(--cyan); }
+.wf-bar[data-ph="tls"] { background: var(--lime); } .wf-bar[data-ph="send"] { background: var(--amber); }
+.wf-bar[data-ph="wait"] { background: var(--rose); } .wf-bar[data-ph="recv"] { background: var(--cyan); opacity: 0.8; }
+.wf-ms { text-align: right; font-family: var(--mono); font-size: 0.84rem; color: var(--text); }
+.wf-ms small { color: var(--amber); display: block; font-size: 0.7rem; line-height: 1.1; }
+@media (max-width: 520px) { .waterfall .wf-row { grid-template-columns: 96px 1fr 70px; gap: 6px; } }

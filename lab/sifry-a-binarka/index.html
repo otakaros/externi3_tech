@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="/assets/js/theme-init.js"></script>
+  <title>Šifry a binárka | Laboratoř Geodrona: bity, UTF-8, Caesar a veřejný klíč</title>
+  <meta name="description" content="Interaktivní laboratoř: jak se text a obrázek mění na bity, jak funguje UTF-8, Caesarova šifra s luštěním a veřejný a soukromý klíč (RSA) včetně skutečného šifrování v prohlížeči.">
+  <link rel="canonical" href="https://geodrona.cz/lab/sifry-a-binarka/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta property="og:title" content="Šifry a binárka | Laboratoř Geodrona">
+  <meta property="og:description" content="Převeď text a obrázek na bity, rozlušti Caesarovu šifru a zjisti, proč stačí zveřejnit klíč k zámku, ale ne ke dveřím.">
+  <meta property="og:url" content="https://geodrona.cz/lab/sifry-a-binarka/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:image" content="https://geodrona.cz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Geodrona – laboratoř Šifry a binárka">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Šifry a binárka | Laboratoř Geodrona">
+  <meta name="twitter:description" content="Bity, UTF-8, Caesarova šifra a veřejný klíč k vyzkoušení v prohlížeči.">
+  <meta name="twitter:image" content="https://geodrona.cz/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/lab/sifry-a-binarka/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Geodrona", "item": "https://geodrona.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Laboratoře", "item": "https://geodrona.cz/lab/" },
+        { "@type": "ListItem", "position": 3, "name": "Šifry a binárka", "item": "https://geodrona.cz/lab/sifry-a-binarka/" } ] },
+      { "@type": "LearningResource", "name": "Šifry a binárka – kódování dat a šifrování",
+        "description": "Interaktivní převod textu a obrázku na bity, UTF-8, Caesarova šifra s frekvenční analýzou a šifrování veřejným a soukromým klíčem.",
+        "url": "https://geodrona.cz/lab/sifry-a-binarka/", "inLanguage": "cs", "learningResourceType": "interaktivní simulace",
+        "educationalLevel": "Základní a střední škola", "teaches": ["binární soustava", "UTF-8", "Caesarova šifra", "asymetrické šifrování", "RSA"],
+        "provider": { "@id": "https://geodrona.cz/#organization" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Geodrona – úvodní stránka"><img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Geodrona</span></a>
+      <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="/#jak-ucime">Jak učíme</a>
+        <a href="/lab/" aria-current="page">Laboratoře</a>
+        <a href="/#formaty">Formáty</a>
+        <a class="nav-cta" href="/#rezervace">Domluvit termín</a>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim"><svg class="i i-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg><svg class="i i-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <div class="wrap">
+      <section class="lab-head">
+        <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Geodrona</a><span aria-hidden="true">/</span><a href="/lab/">Laboratoře</a><span aria-hidden="true">/</span><span aria-current="page">Šifry a binárka</span></nav>
+        <span class="eyebrow">Laboratoř 03 · Data a šifrování</span>
+        <h1>Šifry a binárka</h1>
+        <p class="lead">Počítač zná jen jedničky a nuly. Podívej se, jak z nich vznikne písmeno, emoji i obrázek, jak se dá text zamaskovat a proč lze zveřejnit klíč k zámku, aniž by to ohrozilo zprávu.</p>
+        <div class="row" style="margin-top:6px"><button class="btn btn-ghost btn-sm" type="button" id="btn-reset-all"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit všechny záložky</button></div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Témata">
+        <button class="tab" role="tab" id="tab-text" aria-controls="p-text" aria-selected="true"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#cpu"/></svg> Text a bity</button>
+        <button class="tab" role="tab" id="tab-img" aria-controls="p-img" aria-selected="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#eye"/></svg> Obrázek a barvy</button>
+        <button class="tab" role="tab" id="tab-caesar" aria-controls="p-caesar" aria-selected="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#shuffle"/></svg> Caesarova šifra</button>
+        <button class="tab" role="tab" id="tab-key" aria-controls="p-key" aria-selected="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#lock"/></svg> Veřejný a soukromý klíč</button>
+      </div>
+
+      <!-- ================= TEXT A BITY ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-text" aria-labelledby="tab-text" tabindex="0">
+        <div class="lab-layout" style="padding-top:20px;padding-bottom:20px">
+          <section class="panel">
+            <div class="panel-h"><h2><span class="chip cyan">1</span> Napiš text</h2><button class="btn btn-ghost btn-sm" type="button" id="tx-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+            <div class="panel-b stack">
+              <div>
+                <label for="tx-in">Text (zkus „ř“, „ě“ nebo emoji 😀)</label>
+                <input type="text" id="tx-in" maxlength="60" autocomplete="off" spellcheck="false" value="Ahoj, světe! 😀">
+              </div>
+              <div class="toolbar">
+                <div class="ctl"><span class="label" id="tx-fmt-l">Zobrazit bajty jako</span>
+                  <div class="seg" role="radiogroup" aria-labelledby="tx-fmt-l">
+                    <label><input type="radio" name="txfmt" value="bin" checked><span>Binárně</span></label>
+                    <label><input type="radio" name="txfmt" value="hex"><span>Šestnáctkově</span></label>
+                    <label><input type="radio" name="txfmt" value="dec"><span>Desítkově</span></label>
+                  </div></div>
+              </div>
+              <div class="readout" aria-live="polite">
+                <div class="kv"><div class="k">Znaků</div><div class="v" id="tx-n">–</div></div>
+                <div class="kv"><div class="k">Bajtů (UTF-8)</div><div class="v" id="tx-b">–</div></div>
+                <div class="kv"><div class="k">Bitů</div><div class="v" id="tx-bits">–</div></div>
+              </div>
+              <div class="chars" id="tx-chars" aria-label="Rozpis znaků na bajty"></div>
+              <div class="note info" id="tx-note"></div>
+            </div>
+          </section>
+          <div class="grid grid-2">
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip lime">2</span> Z bitů zpátky na text</h2><button class="btn btn-ghost btn-sm" type="button" id="tx-copy-down">Použít bity z textu výše</button></div>
+              <div class="panel-b stack">
+                <div class="seg" role="radiogroup" aria-label="Formát vstupu">
+                  <label><input type="radio" name="txrev" value="bin" checked><span>Binárně</span></label>
+                  <label><input type="radio" name="txrev" value="hex"><span>Šestnáctkově</span></label>
+                </div>
+                <div><label for="tx-rev">Bajty (mezery jsou povolené, můžeš je přepisovat)</label><textarea id="tx-rev" rows="4" spellcheck="false" class="mono"></textarea></div>
+                <div class="note" id="tx-rev-out" aria-live="polite"></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip amber">3</span> Další zápisy téhož textu</h2></div>
+              <div class="panel-b stack">
+                <div><div class="label">Base64 (jak se bajty posílají v e-mailu a v JSONu)</div><pre class="code" id="tx-b64" tabindex="0" style="max-height:120px;white-space:pre-wrap;word-break:break-all"></pre></div>
+                <div><div class="label">Otisk SHA-256 (změň jedno písmeno a podívej se)</div><pre class="code" id="tx-sha" tabindex="0" style="max-height:120px;white-space:pre-wrap;word-break:break-all"></pre></div>
+              </div>
+            </section>
+          </div>
+          <div class="how" data-how>
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – bity, bajty a UTF-8 <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p><b>Bit</b> je jedna z hodnot 0 nebo 1. <b>Bajt</b> je osm bitů, takže může nabýt 256 hodnot (0 až 255). Počítač neumí „písmeno“, umí jen čísla. Proto se lidé dohodli, které číslo znamená které písmeno.</p>
+              <ul>
+                <li><b>ASCII</b> (1960s) přiřadilo číslo 128 znakům: A = 65, a = 97, mezera = 32. Pro češtinu to nestačilo.</li>
+                <li><b>Unicode</b> dává číslo (tzv. <i>kódový bod</i>) téměř všem písmům světa i emoji, například „ř“ = U+0159, „😀“ = U+1F600.</li>
+                <li><b>UTF-8</b> je zápis těch čísel do bajtů. Anglická písmena zabírají 1 bajt, české znaky s diakritikou obvykle 2, emoji 4. Podle prvních bitů bajtu se pozná, kolik bajtů znak má: <code>0xxxxxxx</code> = 1 bajt, <code>110xxxxx</code> = začátek 2bajtového znaku, <code>10xxxxxx</code> = pokračování.</li>
+                <li>Proto je v laboratoři „Jak mluví zařízení“ hlavička <code>Content-Length</code> počet <b>bajtů</b>, ne znaků.</li>
+                <li><b>Šestnáctková soustava</b> (0–9, A–F) je zkratka pro čtveřice bitů: dvě číslice = jeden bajt. Proto programátoři píšou barvy jako <code>#22d3ee</code>.</li>
+                <li><b>SHA-256</b> není šifra, ale „otisk prstu“ dat: stejný vstup dá vždy stejný otisk, ale i malá změna ho změní zcela. Z otisku nejde data zpět vyčíst. Používá se pro kontrolu souborů a ukládání hesel.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= OBRÁZEK A BARVY ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-img" aria-labelledby="tab-img" tabindex="0" hidden>
+        <div class="lab-layout" style="padding-top:20px;padding-bottom:20px">
+          <div class="grid grid-2">
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip cyan">1</span> Kresli pixely</h2><button class="btn btn-ghost btn-sm" type="button" id="im-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="stage px-stage"><canvas id="im-cv" role="img" aria-label="Pixelová mřížka. Kliknutím nebo tažením zapínáš a vypínáš pixely."></canvas></div>
+                <div class="btn-row">
+                  <div class="seg" role="radiogroup" aria-label="Velikost mřížky" style="width:auto">
+                    <label><input type="radio" name="imsize" value="8" checked><span>8 × 8</span></label>
+                    <label><input type="radio" name="imsize" value="16"><span>16 × 16</span></label>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button" data-preset="smile">Smajlík</button>
+                  <button class="btn btn-sm" type="button" data-preset="heart">Srdce</button>
+                  <button class="btn btn-sm" type="button" data-preset="drone">Dron</button>
+                  <button class="btn btn-sm" type="button" id="im-inv">Invertovat</button>
+                  <button class="btn btn-sm" type="button" id="im-noise">Náhodný šum</button>
+                  <button class="btn btn-sm" type="button" id="im-clear"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#trash"/></svg> Vymazat</button>
+                </div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip lime">2</span> Co si počítač zapamatuje</h2><span class="chip" id="im-size">–</span></div>
+              <div class="panel-b stack">
+                <div class="label">Řádky jako bity (1 = černý pixel)</div>
+                <pre class="code" id="im-bits" tabindex="0" aria-label="Bity jednotlivých řádků"></pre>
+                <div class="label">Celý obrázek šestnáctkově (bajty)</div>
+                <pre class="code" id="im-hex" tabindex="0" style="white-space:pre-wrap;word-break:break-all;max-height:130px"></pre>
+                <div>
+                  <label for="im-in">Obráceně: vlož bajty a nakresli obrázek</label>
+                  <div class="row"><input type="text" id="im-in" class="mono" style="flex:1;min-width:200px" spellcheck="false" autocomplete="off" placeholder="např. 3C 42 A5 81 A5 99 42 3C"><button class="btn btn-sm" type="button" id="im-draw">Nakreslit</button></div>
+                  <div class="field-err" id="im-err" role="status"></div>
+                </div>
+              </div>
+            </section>
+          </div>
+          <div class="grid grid-2">
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip amber">3</span> Barva jsou tři bajty</h2></div>
+              <div class="panel-b stack">
+                <div class="color-grid">
+                  <div class="swatch" id="co-sw" aria-hidden="true"></div>
+                  <div class="stack" style="gap:8px">
+                    <div class="ctl"><label class="label" for="co-r">Červená (R) <span class="val rose" id="co-r-v">34</span></label><input type="range" id="co-r" min="0" max="255" value="34"></div>
+                    <div class="ctl"><label class="label" for="co-g">Zelená (G) <span class="val lime" id="co-g-v">211</span></label><input type="range" id="co-g" min="0" max="255" value="211"></div>
+                    <div class="ctl"><label class="label" for="co-b">Modrá (B) <span class="val cyan" id="co-b-v">238</span></label><input type="range" id="co-b" min="0" max="255" value="238"></div>
+                  </div>
+                </div>
+                <pre class="code" id="co-out" tabindex="0" aria-label="Zápis barvy"></pre>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip rose">4</span> Kolik místa zabere fotka?</h2></div>
+              <div class="panel-b stack">
+                <div class="ctl"><label class="label" for="ph-mp">Rozlišení <span class="val" id="ph-mp-v">12 Mpx</span></label><input type="range" id="ph-mp" min="0" max="5" step="1" value="3" aria-valuetext="12 megapixelů"></div>
+                <div class="readout">
+                  <div class="kv"><div class="k">Pixelů</div><div class="v" id="ph-px">–</div></div>
+                  <div class="kv"><div class="k">Bez komprese</div><div class="v" id="ph-raw">–</div></div>
+                  <div class="kv"><div class="k">Černobíle 1 bit</div><div class="v" id="ph-bw">–</div></div>
+                </div>
+                <div class="note info">Fotka z telefonu ve skutečnosti zabere jen 2 až 6 MB. Kompresi (JPEG, HEIC) obstará algoritmus, který se zbavuje podrobností, kterých si oko téměř nevšimne.</div>
+              </div>
+            </section>
+          </div>
+          <div class="how" data-how>
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – obrázek jako čísla <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p>Obrázek je mřížka <b>pixelů</b>. Nejjednodušší obrázek má jen dvě barvy, takže stačí <b>1 bit na pixel</b>: 0 = bílá, 1 = černá. Řádek 8 pixelů se vejde přesně do jednoho bajtu, takže celý obrázek 8×8 jsou jen <b>8 bajtů</b>. Takhle vypadaly první znaky v displejích a první počítačové fonty.</p>
+              <ul>
+                <li><b>Barevný pixel</b> má obvykle tři bajty: kolik červené, zelené a modré (0 až 255). To dává 256 × 256 × 256 = 16 777 216 barev. Zápis <code>#22D3EE</code> jsou právě ty tři bajty šestnáctkově.</li>
+                <li>Fotografie 12 Mpx má 12 milionů pixelů, tedy 36 MB v surové podobě. Aby se vešla do telefonu a odeslala po síti, <b>komprimuje se</b>.</li>
+                <li>Stejný princip platí pro zvuk (vzorky hlasitosti v čase) i video (obrázky za sebou). Všechno je nakonec seznam čísel.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= CAESAROVA ŠIFRA ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-caesar" aria-labelledby="tab-caesar" tabindex="0" hidden>
+        <div class="lab-layout two" style="padding-top:20px">
+          <section class="stack">
+            <div class="panel">
+              <div class="panel-h"><h2><span class="chip cyan">1</span> Šifrování</h2><button class="btn btn-ghost btn-sm" type="button" id="cs-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="seg" role="radiogroup" aria-label="Režim">
+                  <label><input type="radio" name="csmode" value="enc" checked><span>Zašifrovat</span></label>
+                  <label><input type="radio" name="csmode" value="dec"><span>Dešifrovat</span></label>
+                </div>
+                <div class="ctl"><label class="label" for="cs-shift">Posun (klíč) <span class="val" id="cs-shift-v">3</span></label><input type="range" id="cs-shift" min="0" max="25" step="1" value="3"></div>
+                <div class="alpha" id="cs-alpha" aria-label="Abeceda před a po posunu"></div>
+                <div><label for="cs-in" id="cs-in-l">Text</label><textarea id="cs-in" rows="3" spellcheck="false" maxlength="400"></textarea></div>
+                <div><div class="label" id="cs-out-l">Výsledek</div><pre class="code" id="cs-out" tabindex="0" style="white-space:pre-wrap;word-break:break-word;max-height:160px"></pre></div>
+                <div class="btn-row"><button class="btn btn-sm" type="button" id="cs-copy"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#copy"/></svg> Kopírovat výsledek</button><button class="btn btn-sm" type="button" id="cs-swap"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#shuffle"/></svg> Přehodit vstup a výstup</button></div>
+                <div class="hint" id="cs-note"></div>
+              </div>
+            </div>
+          </section>
+          <section class="stack">
+            <div class="panel">
+              <div class="panel-h"><h2><span class="chip rose">2</span> Útočník luští</h2><span class="chip" id="cs-guess">–</span></div>
+              <div class="panel-b stack">
+                <p class="hint" style="margin:0">Analyzuje se zašifrovaný text (<span id="cs-which">výsledek</span>). Útočník nezná klíč, ale zná češtinu.</p>
+                <div class="stage plot-stage"><canvas id="cs-freq" role="img" aria-label="Sloupcový graf četnosti písmen v zašifrovaném textu a typická četnost písmen v češtině"></canvas></div>
+                <div class="legend-row"><span><i class="sw" style="background:var(--cyan)"></i>písmena v šifře</span><span><i class="sw" style="background:var(--amber)"></i>typická čeština</span></div>
+                <div class="btn-row"><button class="btn btn-primary btn-sm" type="button" id="cs-crack" data-magnetic><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg> Prolomit hrubou silou</button><button class="btn btn-sm" type="button" id="cs-set">Nastavit odhadnutý klíč</button></div>
+                <div class="crack-list" id="cs-list" aria-live="polite"></div>
+              </div>
+            </div>
+            <div class="how" data-how>
+              <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – Caesar a jeho slabina <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+              <div class="how-body">
+                <p>Caesarova šifra posune každé písmeno o stejný počet míst v abecedě (A → D při posunu 3). Údajně ji používal Julius Caesar pro vojenské zprávy. Klíč je jediné číslo.</p>
+                <ul>
+                  <li><b>Hrubá síla</b>: klíčů je jen 25, takže útočník prostě vyzkouší všechny a vybere ten, kde vyjde čitelný text. Počítač to zvládne za zlomek milisekundy.</li>
+                  <li><b>Frekvenční analýza</b>: v každém jazyce se některá písmena objevují častěji (v češtině hlavně O, E, A). Posun šifry posune celý „hřeben“ sloupců v grafu. Podle toho se klíč pozná i bez zkoušení.</li>
+                  <li>Moderní šifry (například AES) mají klíčů víc než atomů ve viditelném vesmíru, proto je hrubou silou nikdo neprolomí. Princip „klíč + algoritmus“ ale zůstává.</li>
+                  <li>Základní pravidlo: bezpečnost šifry nesmí záviset na tom, že je algoritmus tajný, ale jen na tom, že je tajný <b>klíč</b>.</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================= VEŘEJNÝ A SOUKROMÝ KLÍČ ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-key" aria-labelledby="tab-key" tabindex="0" hidden>
+        <div class="lab-layout" style="padding-top:20px;padding-bottom:20px">
+          <section class="panel">
+            <div class="panel-h"><h2><span class="chip cyan">1</span> Alice posílá zprávu Bobovi. Eva odposlouchává.</h2>
+              <div class="btn-row"><button class="btn btn-ghost btn-sm" type="button" id="hs-prev">Zpět</button><button class="btn btn-primary btn-sm" type="button" id="hs-next">Další krok</button><button class="btn btn-sm" type="button" id="hs-play"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#play"/></svg> Přehrát vše</button></div></div>
+            <div class="panel-b stack">
+              <div class="stage hs-stage">
+                <svg id="hs-svg" viewBox="0 0 760 270" role="img" aria-label="Schéma: Bob zveřejní veřejný klíč, Alice zprávu zamkne, odešle ji a Bob ji odemkne soukromým klíčem. Eva vidí jen zveřejněné údaje.">
+                  <path class="hs-line" d="M170 85 H590"/>
+                  <path class="hs-line eve" d="M380 85 V176"/>
+                  <g class="hs-actor" id="a-alice"><rect x="20" y="40" width="150" height="90" rx="16"/><text class="t1" x="95" y="72">Alice</text><text class="t2" x="95" y="94">odesílatelka</text><text class="t3" id="hs-a-state" x="95" y="116"></text></g>
+                  <g class="hs-actor" id="a-bob"><rect x="590" y="40" width="150" height="90" rx="16"/><text class="t1" x="665" y="72">Bob</text><text class="t2" x="665" y="94">příjemce</text><text class="t3" id="hs-b-state" x="665" y="116"></text></g>
+                  <g class="hs-actor eve" id="a-eve"><rect x="300" y="176" width="160" height="76" rx="16"/><text class="t1" x="380" y="206">Eva</text><text class="t2" x="380" y="228">odposlouchává síť</text></g>
+                  <g id="hs-pkt" opacity="0"><rect x="-38" y="-14" width="76" height="28" rx="8"/><text id="hs-pkt-t" x="0" y="5" text-anchor="middle"></text></g>
+                </svg>
+              </div>
+              <div class="hs-caption" aria-live="polite"><b id="hs-title"></b><p id="hs-text"></p></div>
+              <div class="hs-grid">
+                <div><div class="label">Bob má</div><pre class="code" id="hs-bob" tabindex="0"></pre></div>
+                <div><div class="label">Alice má</div><pre class="code" id="hs-alice" tabindex="0"></pre></div>
+                <div><div class="label">Eva vidí</div><pre class="code eve" id="hs-eve" tabindex="0"></pre></div>
+              </div>
+            </div>
+          </section>
+
+          <div class="grid grid-2">
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip lime">2</span> Klíče z malých čísel (RSA na papíře)</h2><button class="btn btn-ghost btn-sm" type="button" id="rs-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="form-cols2">
+                  <div><label for="rs-p">Prvočíslo p</label><select id="rs-p"></select></div>
+                  <div><label for="rs-q">Prvočíslo q</label><select id="rs-q"></select></div>
+                  <div><label for="rs-e">Veřejný exponent e</label><select id="rs-e"></select></div>
+                </div>
+                <pre class="code" id="rs-keys" tabindex="0" aria-live="polite"></pre>
+                <div><label for="rs-msg">Zpráva pro Boba</label><input type="text" id="rs-msg" maxlength="24" value="Ahoj" autocomplete="off" spellcheck="false"></div>
+                <div><div class="label">Zašifrováno veřejným klíčem: c = m<sup>e</sup> mod n (každý bajt zvlášť)</div><pre class="code" id="rs-enc" tabindex="0" style="white-space:pre-wrap"></pre></div>
+                <div><label for="rs-d">Dešifrovat klíčem d (zkus ho změnit)</label><input type="number" id="rs-d" min="1" step="1" inputmode="numeric"></div>
+                <div class="note" id="rs-dec" aria-live="polite"></div>
+                <div class="btn-row"><button class="btn btn-sm" type="button" id="rs-factor"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#radar"/></svg> Eva zkusí rozložit n</button></div>
+                <div class="note info" id="rs-factor-out" hidden></div>
+              </div>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip amber">3</span> Skutečné RSA-2048 ve tvém prohlížeči</h2></div>
+              <div class="panel-b stack">
+                <p class="hint" style="margin:0">Používá se Web Crypto API (RSA-OAEP, SHA-256). Klíče vzniknou jen v tvém prohlížeči a nikam se neposílají.</p>
+                <div class="btn-row"><button class="btn btn-primary btn-sm" type="button" id="wc-gen" data-magnetic><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#sparkle"/></svg> Vygenerovat klíče</button><span class="hint" id="wc-state" style="margin:0"></span></div>
+                <div><div class="label">Veřejný klíč: číslo n (začátek, šestnáctkově)</div><pre class="code" id="wc-pub" tabindex="0" style="white-space:pre-wrap;word-break:break-all;max-height:110px">–</pre></div>
+                <div><label for="wc-msg">Zpráva (nejvýše 190 bajtů)</label><input type="text" id="wc-msg" maxlength="80" value="Tajná zpráva z Geodrony 🔒" autocomplete="off" spellcheck="false"></div>
+                <div class="btn-row"><button class="btn btn-sm" type="button" id="wc-enc" disabled>Zašifrovat veřejným klíčem</button><button class="btn btn-sm" type="button" id="wc-dec" disabled>Dešifrovat soukromým klíčem</button></div>
+                <div><div class="label">Šifrový text (Base64) <span class="muted" id="wc-len"></span></div><pre class="code" id="wc-ct" tabindex="0" style="white-space:pre-wrap;word-break:break-all;max-height:130px">–</pre></div>
+                <div class="note" id="wc-out" aria-live="polite">Nejdřív vygeneruj klíče. Pak zprávu zašifruj víckrát: pokaždé vznikne jiný šifrový text, i když zpráva zůstala stejná.</div>
+              </div>
+            </section>
+          </div>
+
+          <div class="how" data-how>
+            <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – asymetrické šifrování <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+            <div class="how-body">
+              <p>Dříve se používala jen <b>symetrická</b> šifra: stejný klíč zamyká i odemyká. Problém je, jak si ho dva lidé bezpečně předají, když spolu zatím nemluvili. <b>Asymetrická</b> šifra má klíče dva, matematicky provázané:</p>
+              <ul>
+                <li><b>veřejný klíč</b> může znát každý: kdo ho má, umí zprávu <i>zamknout</i> (jako visací zámek, který dáš každému),</li>
+                <li><b>soukromý klíč</b> má jen majitel: jen on umí zprávu <i>odemknout</i>.</li>
+              </ul>
+              <p><b>Proč to funguje (RSA):</b> vynásobit dvě velká prvočísla je snadné, ale z jejich součinu <code>n = p·q</code> najít zpět <code>p</code> a <code>q</code> je pro velká čísla neuvěřitelně pracné. Soukromý klíč <code>d</code> se bez znalosti <code>p</code> a <code>q</code> nedá spočítat. Zkus u příkladu výše „Eva zkusí rozložit n“: u čísla s třemi ciferami je to okamžité, u skutečného klíče s 617 ciframi by to zabralo nepředstavitelně dlouho.</p>
+              <ul>
+                <li><b>Praxe:</b> každý web s <code>https://</code> začíná tím, že si prohlížeč se serverem asymetrickou matematikou domluví tajný symetrický klíč. Zbytek komunikace pak šifruje rychlá symetrická šifra (AES). Podobně fungují podpisy, messengery i kryptoměny.</li>
+                <li>Skutečné RSA přidává „náhodnou příměs“ (OAEP). Proto stejná zpráva dá pokaždé jiný šifrový text, což si vyzkoušíš ve třetím panelu. Vzorec „každý bajt zvlášť“ z druhého panelu je jen učebnice: ve skutečnosti by byl snadno prolomitelný, protože stejná písmena by dávala stejná čísla.</li>
+                <li>Hrozba do budoucna: dostatečně velký kvantový počítač by RSA prolomil. Proto se zavádějí nové, „postkvantové“ algoritmy.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;padding-top:0;border-top:0"><span>© 2026 Geodrona · geodrona.cz</span><span><a href="/lab/">Všechny laboratoře</a> · <a href="/#rezervace">Domluvit workshop</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></span></div>
+    </div>
+  </footer>
+  <script src="/assets/js/core.js"></script>
+  <script src="/lab/sifry-a-binarka/app.js"></script>
+</body>
+</html>

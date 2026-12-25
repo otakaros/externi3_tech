@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="cs" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script src="/assets/js/theme-init.js"></script>
+  <title>Senzory a svět | Laboratoř Geodrona: GNSS, LiDAR a akcelerometr</title>
+  <meta name="description" content="Interaktivní simulátor senzorů: jak GNSS určí polohu z časů signálů družic, jak LiDAR skenuje místnost do mračna bodů ve 2D i 3D a jak akcelerometr pozná náklon.">
+  <link rel="canonical" href="https://geodrona.cz/lab/senzory-a-svet/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#070b14">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Geodrona | Praktické technologie a workshopy pro školy">
+  <meta property="og:title" content="Senzory a svět | Laboratoř Geodrona">
+  <meta property="og:description" content="Přetáhni družice a sleduj, jak se mění přesnost GNSS. Naskenuj místnost LiDARem a nakloň virtuální telefon.">
+  <meta property="og:url" content="https://geodrona.cz/lab/senzory-a-svet/">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:image" content="https://geodrona.cz/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Geodrona – laboratoř Senzory a svět">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Senzory a svět | Laboratoř Geodrona">
+  <meta name="twitter:description" content="GNSS, LiDAR a akcelerometr k vyzkoušení přímo v prohlížeči.">
+  <meta name="twitter:image" content="https://geodrona.cz/og-image.png">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <link rel="stylesheet" href="/lab/senzory-a-svet/app.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "BreadcrumbList", "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Geodrona", "item": "https://geodrona.cz/" },
+        { "@type": "ListItem", "position": 2, "name": "Laboratoře", "item": "https://geodrona.cz/lab/" },
+        { "@type": "ListItem", "position": 3, "name": "Senzory a svět", "item": "https://geodrona.cz/lab/senzory-a-svet/" } ] },
+      { "@type": "LearningResource", "name": "Senzory a svět – simulátor GNSS, LiDARu a akcelerometru",
+        "description": "Interaktivní simulace určení polohy z družic, skenování místnosti LiDARem (2D i 3D mračno bodů) a měření náklonu akcelerometrem.",
+        "url": "https://geodrona.cz/lab/senzory-a-svet/", "inLanguage": "cs", "learningResourceType": "interaktivní simulace",
+        "educationalLevel": "Základní a střední škola", "teaches": ["GNSS", "LiDAR", "akcelerometr", "souřadnice", "mračno bodů"],
+        "provider": { "@id": "https://geodrona.cz/#organization" } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#obsah">Přeskočit na obsah</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="Geodrona – úvodní stránka"><img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34"><span>Geodrona</span></a>
+      <nav class="nav" id="nav" aria-label="Hlavní navigace">
+        <a href="/#jak-ucime">Jak učíme</a>
+        <a href="/lab/" aria-current="page">Laboratoře</a>
+        <a href="/#formaty">Formáty</a>
+        <a class="nav-cta" href="/#rezervace">Domluvit termín</a>
+      </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Přepnout světlý a tmavý režim" title="Světlý / tmavý režim"><svg class="i i-moon" aria-hidden="true"><use href="/assets/img/icons.svg#moon"/></svg><svg class="i i-sun" aria-hidden="true"><use href="/assets/img/icons.svg#sun"/></svg></button>
+      <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Otevřít menu"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#menu"/></svg></button>
+    </div>
+  </header>
+
+  <main id="obsah">
+    <div class="wrap">
+      <section class="lab-head">
+        <nav class="crumbs" aria-label="Drobečková navigace"><a href="/">Geodrona</a><span aria-hidden="true">/</span><a href="/lab/">Laboratoře</a><span aria-hidden="true">/</span><span aria-current="page">Senzory a svět</span></nav>
+        <span class="eyebrow">Laboratoř 02 · Prostorová data</span>
+        <h1>Senzory a svět</h1>
+        <p class="lead">Telefon, dron i auto neumí „vidět“ svět. Dostávají jen čísla: časy signálů, vzdálenosti a zrychlení. Vyzkoušej, jak se z nich skládá poloha, mapa a směr dolů.</p>
+        <div class="row" style="margin-top:6px"><button class="btn btn-ghost btn-sm" type="button" id="btn-reset-all"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit všechny záložky</button></div>
+      </section>
+
+      <div class="tabs" role="tablist" aria-label="Senzory">
+        <button class="tab" role="tab" id="tab-gnss" aria-controls="p-gnss" aria-selected="true"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#globe"/></svg> GNSS: kde jsem?</button>
+        <button class="tab" role="tab" id="tab-l2d" aria-controls="p-l2d" aria-selected="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#radar"/></svg> LiDAR 2D</button>
+        <button class="tab" role="tab" id="tab-l3d" aria-controls="p-l3d" aria-selected="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#cpu"/></svg> LiDAR 3D</button>
+        <button class="tab" role="tab" id="tab-acc" aria-controls="p-acc" aria-selected="false"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg> Akcelerometr</button>
+      </div>
+
+      <!-- ================= GNSS ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-gnss" aria-labelledby="tab-gnss" tabindex="0">
+        <div class="lab-layout two" style="padding-top:20px">
+          <section class="panel">
+            <div class="panel-h"><h2><span class="chip cyan">Mapa</span> Družice a přijímač</h2><span class="hint" style="margin:0">Přetáhni <b class="lime">zelený bod</b> nebo kteroukoli družici</span></div>
+            <div class="panel-b">
+              <div class="stage cv-sq"><canvas id="gn-cv" role="img" aria-label="Plán s družicemi, kružnicemi vzdáleností a polohou přijímače. Přetahovatelné body."></canvas></div>
+              <div class="legend-row">
+                <span><i class="sw" style="background:var(--lime)"></i>skutečná poloha</span>
+                <span><i class="sw ring" style="border-color:var(--cyan)"></i>poloha spočtená přijímačem</span>
+                <span><i class="sw dia" style="background:var(--amber)"></i>družice</span>
+              </div>
+            </div>
+          </section>
+          <section class="stack">
+            <div class="panel">
+              <div class="panel-h"><h2><span class="chip lime">Ovládání</span></h2><button class="btn btn-ghost btn-sm" type="button" id="gn-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="ctl"><label class="label" for="gn-n">Počet družic nad obzorem <span class="val" id="gn-n-v">5</span></label><input type="range" id="gn-n" min="2" max="8" step="1" value="5"></div>
+                <div class="ctl"><label class="label" for="gn-noise">Chyba měření času <span class="val" id="gn-noise-v">1500 µs</span></label><input type="range" id="gn-noise" min="0" max="5000" step="100" value="1500"></div>
+                <div class="ctl"><label class="label" for="gn-bias">Chyba hodin přijímače <span class="val" id="gn-bias-v">0 µs</span></label><input type="range" id="gn-bias" min="-3000" max="3000" step="100" value="0"></div>
+                <label class="switch"><input type="checkbox" id="gn-solve" checked><span class="track"></span>Přijímač dopočítá i chybu svých hodin</label>
+                <label class="switch"><input type="checkbox" id="gn-live"><span class="track"></span>Živý šum (hodnoty se chvějí)</label>
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button" id="gn-p-even">Družice rovnoměrně</button>
+                  <button class="btn btn-sm" type="button" id="gn-p-side">Družice na jedné straně</button>
+                  <button class="btn btn-sm" type="button" id="gn-renoise"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#shuffle"/></svg> Nový šum</button>
+                </div>
+              </div>
+            </div>
+            <div class="panel"><div class="panel-b stack">
+              <div class="readout" aria-live="polite">
+                <div class="kv"><div class="k">Chyba polohy</div><div class="v" id="gn-err">–</div></div>
+                <div class="kv"><div class="k">Geometrie (GDOP)</div><div class="v" id="gn-dop">–</div></div>
+              </div>
+              <div class="note info" id="gn-msg"></div>
+              <pre class="code" id="gn-table" tabindex="0" aria-label="Doby letu signálů"></pre>
+            </div></div>
+          </section>
+        </div>
+        <div class="how" data-how>
+          <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – GNSS <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+          <div class="how-body">
+            <p>Družice (GPS, Galileo, GLONASS, BeiDou) neustále vysílají dvě věci: <b>svou polohu</b> a <b>přesný čas odeslání</b>. Přijímač změří, jak dlouho signál letěl, a vynásobí to rychlostí světla: <code>vzdálenost = c · Δt</code>. Signál z oběžné dráhy letí zhruba 70 až 90 milisekund.</p>
+            <ul>
+              <li><b>Jedna vzdálenost</b> = kružnice (ve skutečnosti koule). Přijímač je kdekoli na ní.</li>
+              <li><b>Dvě kružnice</b> se protnou ve dvou bodech, <b>třetí</b> rozhodne. Ve 3D chceš ještě <b>čtvrtou</b> družici.</li>
+              <li><b>Proč čtvrtá?</b> Hodinky v telefonu nejsou atomové. Jejich chyba posune všechny vzdálenosti stejně, proto je přijímač musí dopočítat jako další neznámou. Vypni přepínač „Přijímač dopočítá i chybu svých hodin“ a posuň posuvník chyby hodin: kružnice se přestanou protínat a poloha ujede.</li>
+              <li><b>1 mikrosekunda chyby = asi 300 m.</b> Proto mají družice atomové hodiny a proto se musí započítat i vlivy teorie relativity (bez nich by se poloha „ujela“ zhruba o 10 km denně). Tady jsou chyby kvůli viditelnosti zvětšené, skutečná chyba měření času je řádově tisíckrát menší.</li>
+              <li><b>Geometrie rozhoduje.</b> Když jsou družice na jedné straně oblohy, kružnice se protínají pod malým úhlem a malá chyba udělá velký posun. Měří to číslo <b>GDOP</b>: čím nižší, tím lépe. Zkus tlačítko „Družice na jedné straně“.</li>
+              <li>Zeměměřiči polohu zpřesňují korekcemi z referenčních stanic (v Česku například síť CZEPOS) a dosahují centimetrů.</li>
+            </ul>
+            <p>Měřítko mapy je zjednodušené: 1 dílek odpovídá 500 km, družice jsou ve stejné rovině jako přijímač. Princip je stejný jako ve 3D.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= LiDAR 2D ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-l2d" aria-labelledby="tab-l2d" tabindex="0" hidden>
+        <div class="lab-layout" style="padding-top:20px;padding-bottom:20px">
+          <div class="l2d-grid">
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip cyan">Skutečný svět</span> místnost se senzorem</h2><span class="hint" style="margin:0">Přetáhni <b class="amber">senzor</b> nebo překážky</span></div>
+              <div class="panel-b"><div class="stage cv-room"><canvas id="l2-world" role="img" aria-label="Půdorys místnosti s rotujícím LiDARem a překážkami. Senzor i překážky lze přetahovat."></canvas></div></div>
+            </section>
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip lime">To, co LiDAR ví</span> jen body</h2><span class="hint" style="margin:0" id="l2-hint">Žádné stěny, jen naměřené body</span></div>
+              <div class="panel-b"><div class="stage cv-room"><canvas id="l2-map" role="img" aria-label="Mračno bodů naměřených LiDARem"></canvas></div></div>
+            </section>
+          </div>
+          <div class="grid grid-2">
+            <section class="panel">
+              <div class="panel-h"><h2><span class="chip lime">Ovládání</span></h2><button class="btn btn-ghost btn-sm" type="button" id="l2-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="grid grid-2" style="gap:14px 22px">
+                  <div class="ctl"><label class="label" for="l2-n">Paprsků na otáčku <span class="val" id="l2-n-v">180</span></label><input type="range" id="l2-n" min="24" max="720" step="12" value="180"></div>
+                  <div class="ctl"><label class="label" for="l2-hz">Otáček za sekundu <span class="val" id="l2-hz-v">2 Hz</span></label><input type="range" id="l2-hz" min="0.5" max="6" step="0.5" value="2"></div>
+                  <div class="ctl"><label class="label" for="l2-range">Dosah <span class="val" id="l2-range-v">10 m</span></label><input type="range" id="l2-range" min="2" max="14" step="1" value="10"></div>
+                  <div class="ctl"><label class="label" for="l2-noise">Šum měření <span class="val" id="l2-noise-v">3 cm</span></label><input type="range" id="l2-noise" min="0" max="30" step="1" value="3"></div>
+                </div>
+                <label class="switch"><input type="checkbox" id="l2-keep"><span class="track"></span>Body nemizí (stavím mapu)</label>
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button" id="l2-clear">Vymazat body</button>
+                  <button class="btn btn-sm" type="button" id="l2-add"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#plus"/></svg> Přidat překážku</button>
+                  <button class="btn btn-sm" type="button" id="l2-pause"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#pause"/></svg> <span>Pozastavit</span></button>
+                </div>
+              </div>
+            </section>
+            <section class="panel"><div class="panel-b stack">
+              <div class="readout" aria-live="off">
+                <div class="kv"><div class="k">Bodů za sekundu</div><div class="v" id="l2-pps">–</div></div>
+                <div class="kv"><div class="k">Úhlový krok</div><div class="v" id="l2-step">–</div></div>
+                <div class="kv"><div class="k">Rozestup bodů na 5 m</div><div class="v" id="l2-gap">–</div></div>
+                <div class="kv"><div class="k">Nejbližší překážka</div><div class="v" id="l2-near">–</div></div>
+              </div>
+              <div class="note info" id="l2-msg">Mapa se skládá z bodů: každý je jeden paprsek s úhlem a vzdáleností. Zkus snížit počet paprsků a podívej se, co zmizí.</div>
+              <div class="how" data-how style="margin:0">
+                <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – LiDAR <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+                <div class="how-body">
+                  <p>LiDAR (Light Detection And Ranging) vyšle krátký laserový záblesk a změří, za jak dlouho se odrazí zpět. Vzdálenost je <code>d = c · t / 2</code> (světlo letí tam i zpět). Pro 1 m je to jen asi <b>6,7 nanosekundy</b>.</p>
+                  <ul>
+                    <li>Rotující zrcátko nebo celá hlava mění směr paprsku. Každé měření je dvojice <b>úhel + vzdálenost</b> a počítač ji přepočítá na souřadnice: <code>x = d · cos θ</code>, <code>y = d · sin θ</code>.</li>
+                    <li>Z mnoha bodů vznikne <b>mračno bodů</b>. Stěny v něm nejsou, vidíš jen to, co paprsky zasáhly. Zkus zmenšit počet paprsků: úzká překážka mezi paprsky zmizí.</li>
+                    <li>Když se senzor nebo překážka pohne, staré body zůstanou „na starém místě“. Proto robotické vysavače a auta body neustále obnovují a porovnávají (úloha SLAM).</li>
+                    <li>Stejný princip se používá v robotických vysavačích, autonomních autech a dronech. Letecké laserové skenování poskytlo data pro digitální model reliéfu ČR.</li>
+                  </ul>
+                </div>
+              </div>
+            </div></section>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= LiDAR 3D ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-l3d" aria-labelledby="tab-l3d" tabindex="0" hidden>
+        <div class="lab-layout two" style="padding-top:20px">
+          <section class="panel">
+            <div class="panel-h"><h2><span class="chip cyan">3D</span> Mračno bodů</h2><span class="hint" style="margin:0">Táhni myší nebo prstem a otáčej pohledem</span></div>
+            <div class="panel-b"><div class="stage cv-3d"><canvas id="l3-cv" role="img" aria-label="Trojrozměrné mračno bodů místnosti naskenované LiDARem s více kanály. Otáčí se tažením."></canvas></div>
+            <div class="legend-row" id="l3-legend"><span>nízko</span><i class="grad"></i><span>vysoko</span></div></div>
+          </section>
+          <section class="stack">
+            <div class="panel">
+              <div class="panel-h"><h2><span class="chip lime">Ovládání</span></h2><button class="btn btn-ghost btn-sm" type="button" id="l3-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="ctl"><label class="label" for="l3-ch">Počet kanálů (vodorovných vrstev) <span class="val" id="l3-ch-v">16</span></label><input type="range" id="l3-ch" min="0" max="4" step="1" value="2" aria-valuetext="16 kanálů"></div>
+                <div class="ctl"><label class="label" for="l3-az">Úhlový krok vodorovně <span class="val" id="l3-az-v">2°</span></label><input type="range" id="l3-az" min="1" max="5" step="1" value="2"></div>
+                <div class="ctl"><label class="label" for="l3-h">Výška senzoru <span class="val" id="l3-h-v">1,2 m</span></label><input type="range" id="l3-h" min="0.3" max="2.8" step="0.1" value="1.2"></div>
+                <div class="ctl"><label class="label" for="l3-r">Dosah <span class="val" id="l3-r-v">15 m</span></label><input type="range" id="l3-r" min="3" max="20" step="1" value="15"></div>
+                <div class="ctl"><span class="label" id="l3-col-l">Obarvit podle</span>
+                  <div class="seg" role="radiogroup" aria-labelledby="l3-col-l">
+                    <label><input type="radio" name="l3col" value="h" checked><span>výšky</span></label>
+                    <label><input type="radio" name="l3col" value="d"><span>vzdálenosti</span></label>
+                    <label><input type="radio" name="l3col" value="c"><span>kanálu</span></label>
+                  </div></div>
+                <label class="switch"><input type="checkbox" id="l3-sweep" checked><span class="track"></span>Postupné skenování</label>
+                <label class="switch"><input type="checkbox" id="l3-auto" checked><span class="track"></span>Pomalu otáčet pohledem</label>
+              </div>
+            </div>
+            <div class="panel"><div class="panel-b stack">
+              <div class="readout">
+                <div class="kv"><div class="k">Bodů v otáčce</div><div class="v" id="l3-pts">–</div></div>
+                <div class="kv"><div class="k">Bodů za sekundu (10 Hz)</div><div class="v" id="l3-pps">–</div></div>
+              </div>
+              <div class="how" data-how style="margin:0">
+                <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – 3D LiDAR <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+                <div class="how-body">
+                  <p>3D LiDAR je v principu 2D LiDAR, ve kterém je nad sebou víc laserů. Každý <b>kanál</b> míří pod jiným svislým úhlem a celá hlava se otáčí. Auta běžně používají 16, 32 nebo 128 kanálů.</p>
+                  <ul>
+                    <li>Každý bod má tři souřadnice: <code>x = d·cos(el)·sin(az)</code>, <code>y = d·sin(el)</code>, <code>z = d·cos(el)·cos(az)</code>, kde <b>az</b> je směr otáčení a <b>el</b> sklon paprsku.</li>
+                    <li>Zkus 4 kanály: podlaha se rozpadne na hrubé kruhy. Mezi vrstvami nevidíš nic, takže by auto přehlédlo nízkou překážku.</li>
+                    <li>Přepni barvu na „kanál“ a uvidíš, že každý laser nakreslí kolem senzoru jednu kružnici na podlaze, čím výš míří, tím je dál.</li>
+                    <li>Senzor nevidí <b>za</b> překážku: za krabicí je „stín“ bez bodů. Stejně vznikají mezery v mapách pořízených letadlem pod mostem nebo v lese.</li>
+                  </ul>
+                </div>
+              </div>
+            </div></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================= AKCELEROMETR ================= -->
+      <div class="tabpanel" role="tabpanel" id="p-acc" aria-labelledby="tab-acc" tabindex="0" hidden>
+        <div class="lab-layout two" style="padding-top:20px">
+          <section class="panel">
+            <div class="panel-h"><h2><span class="chip cyan">3D</span> Virtuální telefon</h2><span class="hint" style="margin:0">Táhni telefon myší nebo prstem</span></div>
+            <div class="panel-b">
+              <div class="stage cv-phone"><canvas id="ac-cv" role="img" aria-label="Trojrozměrný model telefonu, který lze naklánět tažením. Zobrazuje směr tíže."></canvas></div>
+              <div class="legend-row"><span><i class="sw" style="background:var(--rose)"></i>osa x (doprava)</span><span><i class="sw" style="background:var(--lime)"></i>osa y (nahoru)</span><span><i class="sw" style="background:var(--cyan)"></i>osa z (z displeje)</span><span><i class="sw" style="background:var(--amber)"></i>tíže</span></div>
+            </div>
+          </section>
+          <section class="stack">
+            <div class="panel">
+              <div class="panel-h"><h2><span class="chip lime">Ovládání</span></h2><button class="btn btn-ghost btn-sm" type="button" id="ac-reset"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#reset"/></svg> Obnovit</button></div>
+              <div class="panel-b stack">
+                <div class="ctl"><label class="label" for="ac-pitch">Náklon dopředu a dozadu (pitch) <span class="val" id="ac-pitch-v">0°</span></label><input type="range" id="ac-pitch" min="-90" max="90" step="1" value="0"></div>
+                <div class="ctl"><label class="label" for="ac-roll">Náklon do stran (roll) <span class="val" id="ac-roll-v">0°</span></label><input type="range" id="ac-roll" min="-180" max="180" step="1" value="0"></div>
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button" data-pose="0,0">Naplocho</button>
+                  <button class="btn btn-sm" type="button" data-pose="80,0">Na výšku</button>
+                  <button class="btn btn-sm" type="button" data-pose="0,80">Na šířku</button>
+                  <button class="btn btn-sm" type="button" data-pose="0,180">Displejem dolů</button>
+                </div>
+                <hr class="sep" style="margin:4px 0">
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button" id="ac-shake"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#zap"/></svg> Zatřást</button>
+                  <button class="btn btn-sm" type="button" id="ac-fall">Volný pád</button>
+                  <label class="switch"><input type="checkbox" id="ac-walk"><span class="track"></span>Chůze (počítá kroky)</label>
+                </div>
+                <div class="btn-row">
+                  <button class="btn btn-sm" type="button" id="ac-real"><svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#laptop"/></svg> Použít senzor tohoto zařízení</button>
+                  <span class="hint" style="margin:0" id="ac-real-s">Funguje v telefonu nebo tabletu.</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel"><div class="panel-b stack">
+              <div class="readout" aria-live="off">
+                <div class="kv"><div class="k">ax <small>m/s²</small></div><div class="v rose" id="ac-ax">0,00</div></div>
+                <div class="kv"><div class="k">ay <small>m/s²</small></div><div class="v lime" id="ac-ay">0,00</div></div>
+                <div class="kv"><div class="k">az <small>m/s²</small></div><div class="v cyan" id="ac-az">9,81</div></div>
+                <div class="kv"><div class="k">Velikost <small>m/s²</small></div><div class="v" id="ac-mag">9,81</div></div>
+                <div class="kv"><div class="k">Kroky</div><div class="v" id="ac-steps">0</div></div>
+              </div>
+              <div class="stage cv-plot"><canvas id="ac-plot" role="img" aria-label="Graf posledních pěti sekund hodnot ax, ay a az"></canvas></div>
+              <div class="how" data-how style="margin:0">
+                <button class="how-toggle" type="button"><svg class="i" aria-hidden="true" style="margin:0;transform:none"><use href="/assets/img/icons.svg#help"/></svg> Jak to funguje v praxi? – akcelerometr <svg class="i" aria-hidden="true"><use href="/assets/img/icons.svg#chevron-right"/></svg></button>
+                <div class="how-body">
+                  <p>Akcelerometr v telefonu je miniaturní čip (MEMS) s drobným závažíčkem na pružině. Měří <b>zrychlení</b> ve třech osách. Když telefon leží na stole, stůl ho tlačí nahoru silou, která odpovídá <b>1 g ≈ 9,81 m/s²</b>, a přesně to senzor ukáže na ose z.</p>
+                  <ul>
+                    <li>Z rozložení tíže do tří os se spočítá náklon: <code>pitch = atan2(ay, √(ax²+az²))</code>, <code>roll = atan2(−ax, az)</code>. Takhle telefon otáčí obrazovku a funguje vodováha.</li>
+                    <li><b>Volný pád</b>: když telefon padá, závažíčko „plave“ a senzor ukáže skoro nulu. Přesně na to se spoléhají ochrany pevných disků a chytré hodinky.</li>
+                    <li><b>Kroky</b> se počítají z drobných rytmických špiček ve velikosti zrychlení. Zapni „Chůze“.</li>
+                    <li>Z akcelerometru se nedá spolehlivě počítat poloha: chyba se při dvojí integraci rychle nabaluje. Proto se kombinuje s gyroskopem, magnetometrem a GNSS (inerciální jednotka IMU, využívají ji i drony).</li>
+                  </ul>
+                </div>
+              </div>
+            </div></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="legal" style="margin-top:0;padding-top:0;border-top:0"><span>© 2026 Geodrona · geodrona.cz</span><span><a href="/lab/">Všechny laboratoře</a> · <a href="/#rezervace">Domluvit workshop</a> · <a href="/ochrana-osobnich-udaju/">Ochrana osobních údajů</a></span></div>
+    </div>
+  </footer>
+  <script src="/assets/js/core.js"></script>
+  <script src="/lab/senzory-a-svet/app.js"></script>
+</body>
+</html>
