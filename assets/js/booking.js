@@ -120,7 +120,7 @@
 
   /* ---------- hCaptcha: líné načtení + vývojářské poznámky ---------- */
   var widget = $(".h-captcha");
-  var siteKey = widget ? widget.getAttribute("data-sitekey") : "";
+  var siteKey = widget ? widget.getAttribute("data-sitekey") : "bbcaa156-c310-4f1c-b406-86dad29230e4";
   var keyMissing = !siteKey || siteKey.indexOf(CONFIG.HCAPTCHA_PLACEHOLDER) !== -1;
   var captchaErr = $("#e-captcha"), statusEl = $("#form-status");
   var actionMissing = form.getAttribute("action").indexOf(CONFIG.FORMSPREE_PLACEHOLDER) !== -1;
