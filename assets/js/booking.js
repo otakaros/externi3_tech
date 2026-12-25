@@ -17,8 +17,8 @@
 
   /* ---------- Konfigurace (upravte podle skutečné nabídky) ---------- */
   var CONFIG = {
-    FORMSPREE_PLACEHOLDER: "moewydpq",
-    HCAPTCHA_PLACEHOLDER: "bbcaa156-c310-4f1c-b406-86dad29230e4",
+    FORMSPREE_PLACEHOLDER: "YOUR_FORMSPREE_ID",
+    HCAPTCHA_PLACEHOLDER: "YOUR_HCAPTCHA_SITE_KEY",
     HCAPTCHA_SRC: "https://js.hcaptcha.com/1/api.js?hl=cs",
     // Orientační délka bloku v minutách podle formátu a cílové skupiny
     DURATION: {
@@ -120,7 +120,7 @@
 
   /* ---------- hCaptcha: líné načtení + vývojářské poznámky ---------- */
   var widget = $(".h-captcha");
-  var siteKey = widget ? widget.getAttribute("data-sitekey") : "bbcaa156-c310-4f1c-b406-86dad29230e4";
+  var siteKey = widget ? widget.getAttribute("data-sitekey") : "";
   var keyMissing = !siteKey || siteKey.indexOf(CONFIG.HCAPTCHA_PLACEHOLDER) !== -1;
   var captchaErr = $("#e-captcha"), statusEl = $("#form-status");
   var actionMissing = form.getAttribute("action").indexOf(CONFIG.FORMSPREE_PLACEHOLDER) !== -1;
