@@ -1,0 +1,1 @@
+import{o as e}from"./matchContext-zDGlrR6d.js";import{d as t}from"./index-DIdmnYEz.js";var n=e(),r=()=>(0,n.jsx)(t,{label:`KURZY`,title:`Kurz se nepodařilo načíst.`,description:`Vraťte se na přehled kurzů a zkuste to znovu.`});export{r as errorComponent};

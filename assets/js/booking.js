@@ -10,10 +10,16 @@
      - Formspree ID  → index.html, <form id="booking-form" action="https://formspree.io/f/YOUR_FORMSPREE_ID">
      - hCaptcha klíč → index.html, <div class="h-captcha" data-sitekey="YOUR_HCAPTCHA_SITE_KEY">
    ========================================================================== */
-(function () {
+(async function () {
   "use strict";
   var form = document.getElementById("booking-form");
   if (!form) return;
+
+  var siteConfig = {};
+  try { var configResponse = await fetch('/site-config.json'); if (configResponse.ok) siteConfig = await configResponse.json(); } catch (e) {}
+  form.action = 'https://formspree.io/f/' + (siteConfig.technologyFormspreeId || 'YOUR_FORMSPREE_ID');
+  var configuredWidget = form.querySelector('.h-captcha');
+  if (configuredWidget) configuredWidget.setAttribute('data-sitekey', siteConfig.technologyHcaptchaSiteKey || 'YOUR_HCAPTCHA_SITE_KEY');
 
   /* ---------- Konfigurace (upravte podle skutečné nabídky) ---------- */
   var CONFIG = {
@@ -193,7 +199,7 @@
     status("", ""); captchaErr.textContent = "";
 
     if (!validate()) return;
-    if (actionMissing) { status("err", "Formulář ještě není propojený s Formspree. Doplňte své ID do atributu action (viz README)."); return; }
+    if (actionMissing || keyMissing) { status("err", "Formulář ještě není připravený. Doplňte Formspree ID a hCaptcha Site Key do /site-config.json."); return; }
 
     if (!keyMissing && !captchaToken()) {
       captchaErr.textContent = "Potvrďte prosím, že nejste robot – zaškrtněte políčko hCaptcha.";

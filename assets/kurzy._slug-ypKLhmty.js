@@ -1,0 +1,1 @@
+import{o as e}from"./matchContext-zDGlrR6d.js";import{d as t}from"./index-DIdmnYEz.js";var n=e(),r=()=>(0,n.jsx)(t,{label:`KURZY`,title:`Tento kurz neexistuje.`,description:`Vyberte si z aktuální nabídky v menu Naše kurzy.`});export{r as notFoundComponent};

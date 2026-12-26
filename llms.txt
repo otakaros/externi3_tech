@@ -1,0 +1,30 @@
+# Geodrona — praktické online vzdělávání
+
+> Česká online výuka kancelářských dovedností, AI a soft skills pro firmy, studenty SŠ a VŠ i seniory. Kurzy vede pedagog s atestací na specializovanou výuku odborných předmětů. Výklad je srozumitelný, s praktickým procvičením; cenu, délku a termín je třeba individuálně domluvit. Úspory ani výsledky nejsou garantované.
+
+## Vzdělávání podle potřeb
+- [Pro kanceláře](https://tech.geodrona.cz/pro-kancelare): Excel, Word, Microsoft 365, AI a organizace práce pro jednotlivce a týmy.
+- [Pro školy](https://tech.geodrona.cz/pro-skoly): Digitální gramotnost, ověřování informací a bezpečné používání nástrojů.
+- [Chytré nástroje](https://tech.geodrona.cz/chytre-nastroje): AI, šablony, automatizace a návrh vlastního webu či nástroje.
+- [Digitální gramotnost](https://tech.geodrona.cz/kurzy/digitalni-gramotnost): Vyhledávání, bezpečnost, dokumenty a spolupráce.
+
+## Online vzdělávání
+- [Přehled](https://tech.geodrona.cz/): Poslání a nabídka výuky.
+- [Kurzy](https://tech.geodrona.cz/kurzy): Přehled všech témat.
+- [Excel](https://tech.geodrona.cz/kurzy/excel): Tabulky, vzorce a práce s daty.
+- [Microsoft Word](https://tech.geodrona.cz/kurzy/word): Styly, šablony a dokumenty.
+- [Microsoft 365](https://tech.geodrona.cz/kurzy/microsoft-365): Outlook, Teams a OneDrive.
+- [AI v praxi](https://tech.geodrona.cz/kurzy/ai): Zadávání úkolů, ověřování výstupů, weby a firemní nástroje.
+- [Soft skills](https://tech.geodrona.cz/kurzy/soft-skills): Komunikace, organizace a spolupráce.
+- [Jak učíme](https://tech.geodrona.cz/jak-ucime): Průběh lekcí a praktické informace.
+- [O Geodroně](https://tech.geodrona.cz/o-nas): Přístup a kvalifikace.
+- [Kontakt](https://tech.geodrona.cz/kontakt): Nezávazná poptávka.
+
+## Technologie a praxe
+- [Technologie pro školy](https://tech.geodrona.cz/technologie/): Workshopy a mentoring.
+- [Laboratoře](https://tech.geodrona.cz/lab/): Interaktivní vzdělávací pokusy.
+- [Komunikace zařízení](https://tech.geodrona.cz/lab/jak-mluvi-zarizeni/): API a síť.
+- [Senzory](https://tech.geodrona.cz/lab/senzory-a-svet/): GNSS a LiDAR.
+- [Šifry a binárka](https://tech.geodrona.cz/lab/sifry-a-binarka/): Kódování dat.
+- [Logika a automatizace](https://tech.geodrona.cz/lab/logika-a-automatizace/): Když–pak.
+- [Odborné služby Geodrona](https://sluzby.geodrona.cz/): Související web služeb.

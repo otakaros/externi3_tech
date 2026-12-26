@@ -10,7 +10,7 @@
   "theme_color": "#070b14",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    { "src": "/__l5e/assets-v1/2e582aee-1ba0-49d1-9057-a9507b520ee1/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/__l5e/assets-v1/bb915069-55ac-4810-9b44-d97241bf7e90/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
   ]
 }
